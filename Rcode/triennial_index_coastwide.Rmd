@@ -27,6 +27,8 @@ This vignette highlights the ability to generate coastwide indices for West Coas
 ```{r packages, eval=TRUE, echo=TRUE}
 library(dplyr)
 library(indexwc)
+library(readr)
+library(ggplot2)
 options(repos = c(CRAN = "https://cloud.r-project.org"))
 ```
 
@@ -39,7 +41,7 @@ In the below example, the configuration file will be used to pull and run a mode
 ```{r config, eval = TRUE, echo = TRUE}
 # Load from the rda file
 configuration_to_run <- configuration |>
-  dplyr::filter(species == "redbanded rockfish", source == "Triennial", family == "sdmTMB::delta_gamma()") #change this to gamma, gengamma, or lognormal
+  dplyr::filter(species == "redbanded rockfish", source == "Triennial", family == "sdmTMB::delta_gengamma()") #change this to gamma, gengamma, or lognormal
 
 print(configuration_to_run)
 ```
@@ -88,6 +90,13 @@ data <- data |>
   )
   )
 
+##data <- data |>
+##  dplyr::mutate(pass_scaled = dplyr::case_when(
+##    year >= 1980 & year <= 1992 ~ 0,
+##    year >= 1995 & year <= 2004 ~ 1,
+##    TRUE ~ NA_real_
+##  )
+##  )
 
 ```
 
@@ -97,14 +106,14 @@ Running `sdmTMB` models can be done through `run_sdmtmb()` that has function arg
 
 ```{r run-model, eval = FALSE, echo = TRUE}
 fit <- run_sdmtmb(
-  data = data,
+  data = data, #my_data$data_filtered[[1]]
   family = my_data$family,
-  formula = "catch_weight ~ 0 + fyear + pass_scaled",
+  formula = "catch_weight ~ (1|fyear) + pass_scaled", #my_data$formula
   n_knots = my_data$knots,
   share_range = my_data$share_range,
   anisotropy = my_data$anisotropy,
   spatiotemporal = list("off", "off"),
-  dir = here::here("data/data_processed/survey_indices/triennial_rerun")
+  dir = here::here("data/data_processed/survey_indices/triennial_rerun_0.5")
 )
 ```
 
@@ -122,7 +131,7 @@ A range of diagnostics are available and all diagnostics can be done using `diag
 ```{r diagnostics, eval = FALSE, echo = TRUE}
 diag <- diagnose(
   fit = fit,
-  dir = here::here("data/data_processed/survey_indices/triennial_rerun")
+  dir = here::here("data/data_processed/survey_indices/triennial_rerun_0.5")
 )
 ```
 
@@ -139,7 +148,7 @@ index <- calc_index_areas(
   data = fit$data,
   fit = fit,
   boundaries = "Coastwide",
-  dir = here::here("data/data_processed/survey_indices/triennial_rerun")
+  dir = here::here("data/data_processed/survey_indices/triennial_rerun_0.5")
 )
 ```
 
@@ -172,3 +181,45 @@ The directory structure created is:
 #                  └── index_all_areas.png
 ```
 
+```{r comparison_plot}
+
+no_early_late_covar <- read_csv(here::here("data/data_processed/survey_indices/triennial_rerun/redbanded_rockfish/triennial/lat_34.5-48.5_years_1980-2004/delta_gengamma/index/est_by_area.csv")) %>%
+  dplyr::mutate(formula = "0 + fyear")
+
+early_late_0.5 <- read_csv(here::here("data/data_processed/survey_indices/triennial_rerun_0.5/redbanded_rockfish/triennial/lat_34.5-48.5_years_1980-2004/delta_gengamma/index/est_by_area.csv")) %>%
+  dplyr::mutate(formula = "(1|fyear) + early_late [early = -0.5, late = 0.5]")
+  
+early_late_0_1 <- read_csv(here::here("data/data_processed/survey_indices/triennial_rerun_0_1/redbanded_rockfish/triennial/lat_34.5-48.5_years_1980-2004/delta_gengamma/index/est_by_area.csv")) %>%
+  dplyr::mutate(formula = "(1|fyear) + early_late [early = 0, late = 1]")
+
+tri_early_late <- rbind(no_early_late_covar, early_late_0.5, early_late_0_1)
+
+gg <- ggplot2::ggplot(
+    data = tri_early_late,
+    ggplot2::aes(
+      x = year,
+      y = est,
+      group = formula,
+      colour = formula,
+      fill = formula
+    )
+  ) +
+    ggplot2::geom_point(position = position_dodge(width = 1)) +
+    ggplot2::geom_line(lty = 2, position = position_dodge(width = 1)) +
+    ggplot2::geom_errorbar(
+      ggplot2::aes(ymin = lwr, ymax = upr), position = position_dodge(width = 1)
+    ) +
+    ggplot2::theme_bw() +
+    ggplot2::theme(
+      # If we want legend on the figure
+      #   legend.justification = c(0, 1),
+      #   legend.direction = "horizontal"
+      legend.position = "bottom",
+    ) +
+    #ggplot2::scale_colour_viridis_d() +
+    ggplot2::xlab("Year") +
+    ggplot2::ylab("Index (mt)") +
+    ggplot2::expand_limits(y = 0)
+
+
+```
