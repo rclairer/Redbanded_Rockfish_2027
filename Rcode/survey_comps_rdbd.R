@@ -6,6 +6,23 @@
 #### Load packages
 library(nwfscSurvey)
 library(pacfintools)
+library(here)
+library(readr)
+#########################################################
+#fleet structure
+
+fleet_wcgbts <- 4
+fleet_tri <- 5
+
+dir_comps_wcgbts <- here::here("data/data_processed/survey_comps/wcgbts")
+dir_comps_wcgbts_raw <- here::here("data/data_processed/survey_comps/wcgbts/raw")
+dir_comps_wcgbts_expanded <- here::here("data/data_processed/survey_comps/wcgbts/expanded")
+
+dir_comps_tri <- here::here("data/data_processed/survey_comps/triennial")
+dir_comps_tri_early <- here::here("data/data_processed/survey_comps/triennial/early")
+dir_comps_tri_late <- here::here("data/data_processed/survey_comps/triennial/late")
+
+##########################################################
 
 #### Pull fresh data, or load existing data from your local data-raw dir?
 pull_fresh <- FALSE
@@ -42,41 +59,38 @@ length_bins_tri <- seq(10, 66, by = 2) #min and max of bio.Triennial$length_data
 # Survey data
 ###############################################################################
 
-if (!pull_fresh) {
-  load(file.path(
+load(file.path(
     "data",
     "data_processed",
     "survey_comps",
     "catch_redbanded rockfish_Triennial_2026-12-09.rdata"
   ))
-  catch.Triennial <- x
+catch.Triennial <- x
 
-  load(file.path(
+load(file.path(
     "data",
     "data_processed",
     "survey_comps",
     "catch_redbanded rockfish_NWFSC.Combo_2026-12-09.rdata"
   ))
-  catch.WCGBTS <- x
+catch.WCGBTS <- x
 
-  load(file.path(
+load(file.path(
     "data",
     "data_processed",
     "survey_comps",
     "bio_redbanded rockfish_Triennial_2026-12-09.rdata"
   ))
-  bio.Triennial <- x
+bio.Triennial <- x
 
-  load(file.path(
+load(file.path(
     "data",
     "data_processed",
     "survey_comps",
     "bio_redbanded rockfish_NWFSC.Combo_2026-12-09.rdata"
   ))
-  bio.WCGBTS <- x
-}
+bio.WCGBTS <- x
 
-if (pull_fresh) {
   #### Catch data ##############################################################
   # Triennial catch data -------------------------------------------------------
   catch.Triennial <- nwfscSurvey::pull_catch(
@@ -112,7 +126,7 @@ if (pull_fresh) {
     standard_filtering = TRUE
   )
 
-} #/ data download
+#/ data download
 
 ###############################################################################
 # Strata for index calculation and length/age comps ---------------------------
@@ -170,6 +184,7 @@ grDevices::png(
     "data",
     "data_processed",
     "survey_comps",
+    "triennial",
     "Triennial_cpueXdepth.png"
   )
 )
@@ -191,6 +206,7 @@ grDevices::png(
     "data",
     "data_processed",
     "survey_comps",
+    "triennial",
     "Triennial_cpueXlatitude.png"
   )
 )
@@ -249,19 +265,19 @@ wcgbts_raw_comps <- nwfscSurvey::get_raw_comps(
   input_n_method = "stewart_hamel",
   two_sex_comps = TRUE,
   month = 7,
-  fleet = 4,
-  dir = here::here("data/data_processed/survey_comps"),
+  fleet = fleet_wcgbts,
+  dir = dir_comps_wcgbts_raw,
   verbose = FALSE
 )
 
 nwfscSurvey::plot_comps(
   data = wcgbts_raw_comps$sexed,
-  dir = here::here("data/data_processed/survey_comps")
+  dir = dir_comps_wcgbts_raw
 )
 
 nwfscSurvey::plot_comps(
   data = wcgbts_raw_comps$unsexed,
-  dir = here::here("data/data_processed/survey_comps")
+  dir = dir_comps_wcgbts_raw
 )
 
 wcgbts_expanded_comps <- nwfscSurvey::get_expanded_comps(
@@ -272,25 +288,23 @@ wcgbts_expanded_comps <- nwfscSurvey::get_expanded_comps(
   input_n_method = "stewart_hamel",
   two_sex_comps = TRUE,
   month = 7,
-  fleet = 4,
+  fleet = fleet_wcgbts,
   strata = strata_wcgbts,
-  dir = here::here("data/data_processed/survey_comps"),
+  dir = dir_comps_wcgbts_expanded,
   verbose = FALSE
 )
 
-#rewrites previous plots
 nwfscSurvey::plot_comps(
   data = wcgbts_expanded_comps$sexed,
-  dir = here::here("data/data_processed/survey_comps")
+  dir = dir_comps_wcgbts_expanded
 )
 
-#rewrites previous plots
 nwfscSurvey::plot_comps(
   data = wcgbts_expanded_comps$unsexed,
-  dir = here::here("data/data_processed/survey_comps")
+  dir = dir_comps_wcgbts_expanded
 )
 
-#Trinnial
+#Triennial
 bio_tri_early <- bio.Triennial$length_data[bio.Triennial$length_data$Year <= 1986, ]
 bio_tri_late <- bio.Triennial$length_data[bio.Triennial$length_data$Year >= 1989, ]
 
@@ -306,9 +320,9 @@ tri_early_expanded_comps <- nwfscSurvey::get_expanded_comps(
     input_n_method = "stewart_hamel",
     two_sex_comps = TRUE,
     month = 7,
-    fleet = 5,
+    fleet = fleet_tri,
     strata = strata_triennial_early,
-    dir = here::here("data/data_processed/survey_comps"),
+    dir = dir_comps_tri_early,
     verbose = FALSE
   )
 
@@ -321,9 +335,9 @@ tri_late_expanded_comps <- nwfscSurvey::get_expanded_comps(
     input_n_method = "stewart_hamel",
     two_sex_comps = TRUE,
     month = 7,
-    fleet = 5,
+    fleet = fleet_tri,
     strata = strata_triennial_late,
-    dir = here::here("data/data_processed/survey_comps"), #currently rewrites other files
+    dir = dir_comps_tri_late, 
     verbose = FALSE
   )
 
@@ -331,6 +345,10 @@ tri_early_late_expanded_comps <- list(
   sexed = rbind(tri_early_expanded_comps$sexed, tri_late_expanded_comps$sexed),
   unsexed = rbind(tri_early_expanded_comps$unsexed, tri_late_expanded_comps$unsexed)
 )
+#save these files
+write_csv(tri_early_late_expanded_comps$sexed, file = here::here("data/data_processed/survey_comps/triennial/tri_combined_sexed.csv"))
+write_csv(tri_early_late_expanded_comps$unsexed, file = here::here("data/data_processed/survey_comps/triennial/tri_combined_unsexed.csv"))
+#missing sample sizes csv
 
 tri_expanded_comps <- nwfscSurvey::get_expanded_comps(
   bio_data = bio.Triennial$length_data,
@@ -340,619 +358,213 @@ tri_expanded_comps <- nwfscSurvey::get_expanded_comps(
   input_n_method = "stewart_hamel",
   two_sex_comps = TRUE,
   month = 7,
-  fleet = 5,
+  fleet = fleet_tri,
   strata = strata_triennial,
-  dir = here::here("data/data_processed/survey_comps"), #currently rewrites other files
+  dir = dir_comps_tri,
   verbose = FALSE
 )
 
 ###############################################################################
 # Exploratory figures ---------------------------------------------------------
 ###############################################################################
-# save to base_dir = "data_output/NOAA surveys"
 
 # CPUE vs depth ---------------------------------------------------------------
-# North
 # * Triennial
 nwfscSurvey::plot_cpue(
-  data = catch.Triennial[catch.Triennial$Latitude_dd >= breaks_lat["40-10"], ],
-  dir = "data_output/NOAA surveys"
-)
-
-f <- list.files(
-  "data_output/NOAA surveys",
-  pattern = "^cpue_by_",
-  full.names = TRUE
-)
-file.rename(
-  f,
-  file.path("data_output/NOAA surveys", paste0("north_Triennial_", basename(f)))
+  data = catch.Triennial,
+  dir = dir_comps_tri
 )
 
 # * WCGBTS
 nwfscSurvey::plot_cpue(
-  data = catch.WCGBTS[catch.WCGBTS$Latitude_dd >= breaks_lat["40-10"], ],
-  dir = "data_output/NOAA surveys"
-)
-# rename files with north_WCGBTS prefix:
-f <- list.files(
-  "data_output/NOAA surveys",
-  pattern = "^cpue_by_",
-  full.names = TRUE
-)
-file.rename(
-  f,
-  file.path("data_output/NOAA surveys", paste0("north_WCGBTS_", basename(f)))
-)
-
-# South
-# * Triennial
-nwfscSurvey::plot_cpue(
-  data = catch.Triennial[catch.Triennial$Latitude_dd < breaks_lat["40-10"], ],
-  dir = "data_output/NOAA surveys"
-)
-f <- list.files(
-  "data_output/NOAA surveys",
-  pattern = "^cpue_by_",
-  full.names = TRUE
-)
-file.rename(
-  f,
-  file.path("data_output/NOAA surveys", paste0("south_Triennial_", basename(f)))
-)
-
-# * WCGBTS
-nwfscSurvey::plot_cpue(
-  data = catch.WCGBTS[catch.WCGBTS$Latitude_dd < breaks_lat["40-10"], ],
-  dir = "data_output/NOAA surveys"
-)
-f <- list.files(
-  "data_output/NOAA surveys",
-  pattern = "^cpue_by_",
-  full.names = TRUE
-)
-file.rename(
-  f,
-  file.path("data_output/NOAA surveys", paste0("south_WCGBTS_", basename(f)))
+  data = catch.WCGBTS,
+  dir = dir_comps_wcgbts
 )
 
 # CPUE maps ---------------------------------------------------------------------
-# --------------------------------- NORTH --------------------------------------
 # * Triennial
 nwfscSurvey::plot_cpue_map(
-  data = catch.Triennial[catch.Triennial$Latitude_dd >= breaks_lat["40-10"], ],
-  dir = "data_output/NOAA surveys",
-  main = "north_Triennial"
+  data = catch.Triennial,
+  dir = dir_comps_tri,
+  main = "Triennial"
 )
 
 # * WCGBTS
 nwfscSurvey::plot_cpue_map(
-  data = catch.WCGBTS[catch.WCGBTS$Latitude_dd >= breaks_lat["40-10"], ],
-  dir = "data_output/NOAA surveys",
-  main = "north_WCGBTS"
+  data = catch.WCGBTS,
+  dir = dir_comps_wcgbts,
+  main = "WCGBTS"
 )
-
-# --------------------------------- SOUTH --------------------------------------
-# * Triennial
-nwfscSurvey::plot_cpue_map(
-  data = catch.Triennial[catch.Triennial$Latitude_dd < breaks_lat["40-10"], ],
-  dir = "data_output/NOAA surveys",
-  main = "south_Triennial"
-)
-
-# * WCGBTS
-nwfscSurvey::plot_cpue_map(
-  data = catch.WCGBTS[catch.WCGBTS$Latitude_dd < breaks_lat["40-10"], ],
-  dir = "data_output/NOAA surveys",
-  main = "south_WCGBTS"
-)
-
 
 # Bio patterns -------------------------------------------------------------------
-# --------------------------------- NORTH --------------------------------------
 
 # * WCGBTS
 # Length
+#note: 2018, Redbanded observed at deeper depths - are these true observations?
+nwfscSurvey::plot_bio_patterns(
+  data = bio.WCGBTS,
+  col_name = "Length_cm",
+  dir = dir_comps_wcgbts
+)
+
 nwfscSurvey::plot_bio_patterns(
   data = bio.WCGBTS[
-    bio.WCGBTS$Latitude_dd >= breaks_lat["40-10"] & bio.WCGBTS$Depth_m < 400,
+    bio.WCGBTS$Depth_m < 400,
   ],
   col_name = "Length_cm",
-  dir = "data_output/NOAA surveys"
-)
-f <- list.files(
-  "data_output/NOAA surveys",
-  pattern = "^Length_cm_by_",
-  full.names = TRUE
-)
-file.rename(
-  f,
-  file.path("data_output/NOAA surveys", paste0("north_WCGBTS_", basename(f)))
+  dir = dir_comps_wcgbts
 )
 
 # Age
 nwfscSurvey::plot_bio_patterns(
   data = bio.WCGBTS[
-    bio.WCGBTS$Latitude_dd >= breaks_lat["40-10"] & bio.WCGBTS$Depth_m < 400,
+    bio.WCGBTS$Depth_m < 400,
   ],
   col_name = "Age",
-  dir = "data_output/NOAA surveys"
+  dir = dir_comps_wcgbts
 )
-f <- list.files(
-  "data_output/NOAA surveys",
-  pattern = "^Age_by_",
-  full.names = TRUE
-)
-file.rename(
-  f,
-  file.path("data_output/NOAA surveys", paste0("north_WCGBTS_", basename(f)))
+
+nwfscSurvey::plot_bio_patterns(
+  data = bio.WCGBTS,
+  col_name = "Age",
+  dir = dir_comps_wcgbts
 )
 
 # * Triennial
 # Length
 nwfscSurvey::plot_bio_patterns(
+  data = bio.Triennial$length_data,
+  col_name = "Length_cm",
+  dir = dir_comps_tri
+)
+
+nwfscSurvey::plot_bio_patterns(
   data = bio.Triennial$length_data[
-    bio.Triennial$length_data$Latitude_dd >= breaks_lat["40-10"] &
-      bio.Triennial$length_data$Depth_m < 350,
+    bio.Triennial$length_data$Depth_m < 350,
   ],
   col_name = "Length_cm",
-  dir = "data_output/NOAA surveys"
-)
-f <- list.files(
-  "data_output/NOAA surveys",
-  pattern = "^Length_cm_by_",
-  full.names = TRUE
-)
-file.rename(
-  f,
-  file.path("data_output/NOAA surveys", paste0("north_Triennial_", basename(f)))
+  dir = dir_comps_tri
 )
 
 # Age
 nwfscSurvey::plot_bio_patterns(
+  data = bio.Triennial$age_data,
+  col_name = "Age",
+  dir = dir_comps_tri
+)
+
+nwfscSurvey::plot_bio_patterns(
   data = bio.Triennial$age_data[
-    bio.Triennial$age_data$Latitude_dd >= breaks_lat["40-10"] &
       bio.Triennial$age_data$Depth_m < 350,
   ],
   col_name = "Age",
-  dir = "data_output/NOAA surveys"
-)
-f <- list.files(
-  "data_output/NOAA surveys",
-  pattern = "^Age_by_",
-  full.names = TRUE
-)
-file.rename(
-  f,
-  file.path("data_output/NOAA surveys", paste0("north_Triennial_", basename(f)))
+  dir = dir_comps_tri
 )
 
-# No hook and line survey info for north.
-
-# --------------------------------- SOUTH --------------------------------------
-
-# * WCGBTS
-# * * Length
-nwfscSurvey::plot_bio_patterns(
-  data = bio.WCGBTS[
-    bio.WCGBTS$Latitude_dd < breaks_lat["40-10"] & bio.WCGBTS$Depth_m < 400,
-  ],
-  col_name = "Length_cm",
-  dir = "data_output/NOAA surveys"
-)
-f <- list.files(
-  "data_output/NOAA surveys",
-  pattern = "^Length_cm_by_",
-  full.names = TRUE
-)
-file.rename(
-  f,
-  file.path("data_output/NOAA surveys", paste0("south_WCGBTS_", basename(f)))
-)
-
-# * * Age
-nwfscSurvey::plot_bio_patterns(
-  data = bio.WCGBTS[
-    bio.WCGBTS$Latitude_dd < breaks_lat["40-10"] & bio.WCGBTS$Depth_m < 400,
-  ],
-  col_name = "Age",
-  dir = "data_output/NOAA surveys"
-)
-f <- list.files(
-  "data_output/NOAA surveys",
-  pattern = "^Age_by_",
-  full.names = TRUE
-)
-file.rename(
-  f,
-  file.path("data_output/NOAA surveys", paste0("south_WCGBTS_", basename(f)))
-)
-
-# * Triennial
-# * * Length
-nwfscSurvey::plot_bio_patterns(
-  data = bio.Triennial$length_data[
-    bio.Triennial$length_data$Latitude_dd < breaks_lat["40-10"] &
-      bio.Triennial$length_data$Depth_m < 350,
-  ],
-  col_name = "Length_cm",
-  dir = "data_output/NOAA surveys"
-)
-f <- list.files(
-  "data_output/NOAA surveys",
-  pattern = "^Length_cm_by_",
-  full.names = TRUE
-)
-file.rename(
-  f,
-  file.path("data_output/NOAA surveys", paste0("south_Triennial_", basename(f)))
-)
-
-# * * Age
-nwfscSurvey::plot_bio_patterns(
-  data = bio.Triennial$age_data[
-    bio.Triennial$age_data$Latitude_dd < breaks_lat["40-10"] &
-      bio.Triennial$age_data$Depth_m < 350,
-  ],
-  col_name = "Age",
-  dir = "data_output/NOAA surveys"
-)
-f <- list.files(
-  "data_output/NOAA surveys",
-  pattern = "^Age_by_",
-  full.names = TRUE
-)
-file.rename(
-  f,
-  file.path("data_output/NOAA surveys", paste0("south_Triennial_", basename(f)))
-)
-
-# * Hook and Line (south only)
-# * * Length
-nwfscSurvey::plot_bio_patterns(
-  data = bio.HKL$bio_data[
-    which(
-      bio.HKL$bio_data$Latitude_dd < breaks_lat["40-10"] &
-        bio.HKL$bio_data$Depth_m < 400
-    ),
-  ],
-  col_name = "Length_cm",
-  dir = "data_output/NOAA surveys"
-)
-
-f <- list.files(
-  "data_output/NOAA surveys",
-  pattern = "^Length_cm_by_",
-  full.names = TRUE
-)
-file.rename(
-  f,
-  file.path("data_output/NOAA surveys", paste0("south_HKL_", basename(f)))
-)
-
-# * * Age
-nwfscSurvey::plot_bio_patterns(
-  data = bio.HKL$bio_data[which(
-      bio.HKL$bio_data$Latitude_dd < breaks_lat["40-10"] &
-      bio.HKL$bio_data$Depth_m < 400 &
-      !is.na(bio.HKL$bio_data$age)
-  ),
-  ],
-  col_name = "Age",
-  dir = "data_output/NOAA surveys"
-)
-f <- list.files(
-  "data_output/NOAA surveys",
-  pattern = "^Age_by_",
-  full.names = TRUE
-)
-file.rename(
-  f,
-  file.path("data_output/NOAA surveys", paste0("south_HKL_", basename(f)))
-)
 
 # Length_age plots -------------------------------------------------------------
-# --------------------------------- NORTH --------------------------------------
 # * WCGBTS
 nwfscSurvey::plot_length_age(
   data = bio.WCGBTS[
     which(
-      bio.WCGBTS$Latitude_dd >= breaks_lat["40-10"] & bio.WCGBTS$Depth_m < 400
+      bio.WCGBTS$Depth_m < 400
     ),
   ],
   two_sex = FALSE,
-  dir = "data_output/NOAA surveys"
-)
-f <- list.files(
-  "data_output/NOAA surveys",
-  pattern = "^length_at_age",
-  full.names = TRUE
-)
-file.rename(
-  f,
-  file.path("data_output/NOAA surveys", paste0("north_WCGBTS_", basename(f)))
+  dir = dir_comps_wcgbts
 )
 
 # * Triennial
 nwfscSurvey::plot_length_age(
   data = bio.Triennial$age_data[
     which(
-      bio.Triennial$age_data$Latitude_dd >= breaks_lat["40-10"] &
         bio.Triennial$age_data$Depth_m < 350
     ),
   ],
   two_sex = FALSE,
-  dir = "data_output/NOAA surveys"
-)
-f <- list.files(
-  "data_output/NOAA surveys",
-  pattern = "^length_at_age",
-  full.names = TRUE
-)
-file.rename(
-  f,
-  file.path("data_output/NOAA surveys", paste0("north_Triennial_", basename(f)))
-)
-
-
-# --------------------------------- SOUTH --------------------------------------
-# * WCGBTS
-nwfscSurvey::plot_length_age(
-  data = bio.WCGBTS[
-    which(
-      bio.WCGBTS$Latitude_dd < breaks_lat["40-10"] & bio.WCGBTS$Depth_m < 400
-    ),
-  ],
-  two_sex = FALSE,
-  dir = "data_output/NOAA surveys"
-)
-f <- list.files(
-  "data_output/NOAA surveys",
-  pattern = "^length_at_age",
-  full.names = TRUE
-)
-file.rename(
-  f,
-  file.path("data_output/NOAA surveys", paste0("south_WCGBTS_", basename(f)))
-)
-
-# * Triennial
-nwfscSurvey::plot_length_age(
-  data = bio.Triennial$age_data[
-    which(
-      bio.Triennial$age_data$Latitude_dd < breaks_lat["40-10"] &
-        bio.Triennial$age_data$Depth_m < 350
-    ),
-  ],
-  two_sex = FALSE,
-  dir = "data_output/NOAA surveys"
-)
-f <- list.files(
-  "data_output/NOAA surveys",
-  pattern = "^length_at_age",
-  full.names = TRUE
-)
-file.rename(
-  f,
-  file.path("data_output/NOAA surveys", paste0("south_Triennial_", basename(f)))
-)
-
-
-# * Hook and line
-nwfscSurvey::plot_length_age(
-  data = bio.HKL$bio_data[
-    which(
-      bio.HKL$bio_data$Latitude_dd < breaks_lat["40-10"] &
-        bio.HKL$bio_data$Depth_m < 400
-    ),
-  ],
-  two_sex = FALSE,
-  dir = "data_output/NOAA surveys"
-)
-f <- list.files(
-  "data_output/NOAA surveys",
-  pattern = "^length_at_age",
-  full.names = TRUE
-)
-file.rename(
-  f,
-  file.path("data_output/NOAA surveys", paste0("south_HKL_", basename(f)))
+  dir = dir_comps_tri
 )
 
 # Sex ratio plots -------------------------------------------------------------
-# --------------------------------- NORTH --------------------------------------
 # * WCGBTS
+# * WCGBTS
+nwfscSurvey::plot_sex_ratio(
+  data = bio.WCGBTS,
+  dir = dir_comps_wcgbts,
+  main = "WCGBTS"
+)
+
 nwfscSurvey::plot_sex_ratio(
   data = bio.WCGBTS[
     which(
-      bio.WCGBTS$Latitude_dd >= breaks_lat["40-10"] & bio.WCGBTS$Depth_m < 400
+     bio.WCGBTS$Depth_m < 400
     ),
   ],
-  dir = "data_output/NOAA surveys",
-  main = "north_WCGBTS"
+  dir = dir_comps_wcgbts,
+  main = "WCGBTS"
 )
 
 # * Triennial
 nwfscSurvey::plot_sex_ratio(
-  data = bio.Triennial$length_data[
-    which(
-      bio.Triennial$length_data$Latitude_dd >= breaks_lat["40-10"] &
-        bio.Triennial$length_data$Depth_m < 350
-    ),
-  ],
-  dir = "data_output/NOAA surveys",
-  main = "north_Triennial"
+  data = bio.Triennial$length_data,
+  dir = dir_comps_tri,
+  main = "Triennial"
 )
 
-# --------------------------------- SOUTH --------------------------------------
-# * WCGBTS
-nwfscSurvey::plot_sex_ratio(
-  data = bio.WCGBTS[
-    which(
-      bio.WCGBTS$Latitude_dd < breaks_lat["40-10"] & bio.WCGBTS$Depth_m < 400
-    ),
-  ],
-  dir = "data_output/NOAA surveys",
-  main = "south_WCGBTS"
-)
-
-
-# * Triennial
 nwfscSurvey::plot_sex_ratio(
   data = bio.Triennial$length_data[
     which(
-      bio.Triennial$length_data$Latitude_dd < breaks_lat["40-10"] &
-        bio.Triennial$length_data$Depth_m < 350
+      bio.Triennial$length_data$Depth_m < 350
     ),
   ],
-  dir = "data_output/NOAA surveys",
-  main = "south_Triennial"
-)
-
-# * Hook and line
-nwfscSurvey::plot_sex_ratio(
-  data = bio.HKL$bio_data[
-    which(
-      bio.HKL$bio_data$Latitude_dd < breaks_lat["40-10"] &
-        bio.HKL$bio_data$Depth_m < 400
-    ),
-  ],
-  dir = "data_output/NOAA surveys",
-  main = "south_HKL"
+  dir = dir_comps_tri,
+  main = "Triennial"
 )
 
 # Var length at age plots -------------------------------------------------------
-# --------------------------------- NORTH --------------------------------------
 # * WCGBTS
 nwfscSurvey::plot_var_length_at_age(
   data = bio.WCGBTS[
     which(
-      bio.WCGBTS$Latitude_dd >= breaks_lat["40-10"] & bio.WCGBTS$Depth_m < 400
+      bio.WCGBTS$Depth_m < 400
     ),
   ],
-  age_bins = info_bins$age,
-  dir = "data_output/NOAA surveys",
-  main = "north_WCGBTS"
+  age_bins = age_bins_wcgbts,
+  dir = dir_comps_wcgbts,
+  main = "WCGBTS"
 )
 
 # * Triennial
 nwfscSurvey::plot_var_length_at_age(
   data = bio.Triennial$age_data[
     which(
-      bio.Triennial$age_data$Latitude_dd >= breaks_lat["40-10"] &
-        bio.Triennial$age_data$Depth_m < 350
+      bio.Triennial$age_data$Depth_m < 350
     ),
   ],
-  age_bins = info_bins$age,
-  dir = "data_output/NOAA surveys",
-  main = "north_Triennial"
-)
-
-# --------------------------------- SOUTH --------------------------------------
-# * WCGBTS
-nwfscSurvey::plot_var_length_at_age(
-  data = bio.WCGBTS[
-    which(
-      bio.WCGBTS$Latitude_dd < breaks_lat["40-10"] & bio.WCGBTS$Depth_m < 400
-    ),
-  ],
-  age_bins = info_bins$age,
-  dir = "data_output/NOAA surveys",
-  main = "south_WCGBTS"
-)
-
-# * Triennial
-nwfscSurvey::plot_var_length_at_age(
-  data = bio.Triennial$age_data[
-    which(
-      bio.Triennial$age_data$Latitude_dd < breaks_lat["40-10"] &
-        bio.Triennial$age_data$Depth_m < 350
-    ),
-  ],
-  age_bins = info_bins$age,
-  dir = "data_output/NOAA surveys",
-  main = "south_Triennial"
-)
-
-# * Hook and line
-nwfscSurvey::plot_var_length_at_age(
-  data = bio.HKL$bio_data[
-    which(
-      bio.HKL$bio_data$Latitude_dd < breaks_lat["40-10"] &
-        bio.HKL$bio_data$Depth_m < 400
-    ),
-  ],
-  age_bins = info_bins$age,
-  dir = "data_output/NOAA surveys",
-  main = "south_HKL"
+  age_bins = age_bins_tri,
+  dir = dir_comps_tri,
+  main = "Triennial"
 )
 
 # Weight length plots -------------------------------------------------------
-# --------------------------------- NORTH --------------------------------------
 # * WCGBTS
 nwfscSurvey::plot_weight_length(
   data = bio.WCGBTS[
     which(
-      bio.WCGBTS$Latitude_dd >= breaks_lat["40-10"] & bio.WCGBTS$Depth_m < 400
+      bio.WCGBTS$Depth_m < 400
     ),
   ],
-  dir = "data_output/NOAA surveys",
-  add_save_name = "north_WCGBTS"
+  dir = dir_comps_wcgbts,
+  add_save_name = "WCGBTS"
 )
 
 # * Triennial (weights are recorded in age_data)
 nwfscSurvey::plot_weight_length(
   data = bio.Triennial$age_data[
     which(
-      bio.Triennial$age_data$Latitude_dd >= breaks_lat["40-10"] &
-        bio.Triennial$age_data$Depth_m < 350
+      bio.Triennial$age_data$Depth_m < 350
     ),
   ],
-  dir = "data_output/NOAA surveys",
-  add_save_name = "north_Triennial"
+  dir = dir_comps_tri,
+  add_save_name = "Triennial"
 )
-
-# --------------------------------- SOUTH --------------------------------------
-# * WCGBTS
-nwfscSurvey::plot_weight_length(
-  data = bio.WCGBTS[
-    which(
-      bio.WCGBTS$Latitude_dd < breaks_lat["40-10"] & bio.WCGBTS$Depth_m < 400
-    ),
-  ],
-  dir = "data_output/NOAA surveys",
-  add_save_name = "south_WCGBTS"
-)
-
-# * Triennial (weights are recorded in age_data)
-nwfscSurvey::plot_weight_length(
-  data = bio.Triennial$age_data[
-    which(
-      bio.Triennial$age_data$Latitude_dd < breaks_lat["40-10"] &
-        bio.Triennial$age_data$Depth_m < 350
-    ),
-  ],
-  dir = "data_output/NOAA surveys",
-  add_save_name = "south_Triennial"
-)
-
-# * Hook and line
-nwfscSurvey::plot_weight_length(
-  data = bio.HKL$bio_data[
-    which(
-      bio.HKL$bio_data$Latitude_dd < breaks_lat["40-10"] &
-        bio.HKL$bio_data$Depth_m < 400
-    ),
-  ],
-  dir = "data_output/NOAA surveys",
-  add_save_name = "south_HKL"
-)
-
-# Sex ratio STRATA plots -------------------------------------------------------
-# --------------------------------- NORTH --------------------------------------
-# * WCGBTS
-# nwfscSurvey::plot_sex_ratio_strata(data = bio.WCGBTS[
-#     which(bio.WCGBTS$Latitude_dd >= breaks_lat["40-10"] & bio.WCGBTS$Depth_m < 400),],
-#   strata = strata_wcgbts,
-#   comp_column_name = "Age",
-#   main = "north_WCGBTS")
