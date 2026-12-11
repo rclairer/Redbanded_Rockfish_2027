@@ -13,31 +13,31 @@ Comparing the standardized versions (i.e., Z-scores, which puts all the indices 
 
 \
 
-![**Figure Index_Tri. Comparison of index values for the Triennial Trawl Survey using the 2013 GLMM approach and the 2025 sdmTMB approaches. Error bars are 95% confidence intervals.**](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/Tri_comps.png){width="75%"} 
+![**Figure Index_Tri. Comparison of index values for the Triennial Trawl Survey using the 2013 GLMM approach and the 2025 sdmTMB approaches. Error bars are 95% confidence intervals.**](plots/Tri_comps.png){width="75%"} 
 
 \
 
-![**Figure Index_AFSC_slope. Comparison of index values for the Alaska Fishery Science Center Slope Survey using the 2013 GLMM approach and the 2025 sdmTMB approaches. Error bars are 95% confidence intervals.**](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/AFSC_slope_comp.png){width="75%"} 
+![**Figure Index_AFSC_slope. Comparison of index values for the Alaska Fishery Science Center Slope Survey using the 2013 GLMM approach and the 2025 sdmTMB approaches. Error bars are 95% confidence intervals.**](plots/AFSC_slope_comp.png){width="75%"} 
 
 \
 
-![**Figure Index_NWFSC_slope. Comparison of index values for the NWFSC Slope Survey using the 2013 GLMM approach and the 2025 sdmTMB approaches. Error bars are 95% confidence intervals.**](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/NWFSCslope_comps.png){width="75%"} 
+![**Figure Index_NWFSC_slope. Comparison of index values for the NWFSC Slope Survey using the 2013 GLMM approach and the 2025 sdmTMB approaches. Error bars are 95% confidence intervals.**](plots/NWFSCslope_comps.png){width="75%"} 
 
 \
 
-![**Figure Index_WCGBTS. Comparison of index values for the West Coast Groundfish Bottom Trawl Survey using the 2013 GLMM approach and the 2025 sdmTMB approaches. Error bars are 95% confidence intervals.**](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/WCGBTS_comps.png){width="75%"} 
+![**Figure Index_WCGBTS. Comparison of index values for the West Coast Groundfish Bottom Trawl Survey using the 2013 GLMM approach and the 2025 sdmTMB approaches. Error bars are 95% confidence intervals.**](plots/WCGBTS_comps.png){width="75%"} 
 
 \
 
-![**Figure Index_Zscore. Comparison of model-based index Z-score values by each survey. Z-scores standardize the scale of the index so different model outputs can be compared.**](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/Z_score_Indices.png){width="75%"} 
+![**Figure Index_Zscore. Comparison of model-based index Z-score values by each survey. Z-scores standardize the scale of the index so different model outputs can be compared.**](plots/Z_score_Indices.png){width="75%"} 
 
 \
 
-![**Figure Index_sdlog. Comparison of model-based log-space standard deviation values by each survey. These measures of uncertainty are comparable across models and among surveys.**](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/Sd_log_Indices.png){width="75%"} 
+![**Figure Index_sdlog. Comparison of model-based log-space standard deviation values by each survey. These measures of uncertainty are comparable across models and among surveys.**](plots/Sd_log_Indices.png){width="75%"} 
 
 \
 
-![**Figure RE_BS_density. Catch-per-unit-effort of Rougheye/Blackspotted rockfishes along the U.S. west coast.**](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/cpue_map.png){width="75%"} 
+![**Figure RE_BS_density. Catch-per-unit-effort of Rougheye/Blackspotted rockfishes along the U.S. west coast.**](plots/cpue_map.png){width="75%"} 
 
 \
 
@@ -53,11 +53,11 @@ There are two different ways of considering how the new indices affect the model
 
 \
 
-![**Figure Index_comp_SO. Comparison of spawning output among abundance index treatments from the 2013 and current Rougheye/Blackspotted Rockfishes assessments.**](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/compare1_spawnbio_indices_comp.png){width="75%"} 
+![**Figure Index_comp_SO. Comparison of spawning output among abundance index treatments from the 2013 and current Rougheye/Blackspotted Rockfishes assessments.**](plots/compare1_spawnbio_indices_comp.png){width="75%"} 
 
 \
 
-![**Figure Index_comp_RSS. Comparison of relative spawning output among abundance index treatments from the 2013 and current Rougheye/Blackspotted Rockfishes assessments.**](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/compare3_Bratio_indices_comp.png){width="75%"} 
+![**Figure Index_comp_RSS. Comparison of relative spawning output among abundance index treatments from the 2013 and current Rougheye/Blackspotted Rockfishes assessments.**](plots/compare3_Bratio_indices_comp.png){width="75%"} 
 
 \
 

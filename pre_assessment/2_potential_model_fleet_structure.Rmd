@@ -5,11 +5,11 @@ There are at least two questions to think about when considering stock structure
 2. **Both species range into Canada and Alaska-- are they one stock?** While genetics studies have focused mostly on identification of the two species, little is known about the population structure of either species. This assessment and the 2013 assessment represent the most southerly range of these species. Comparing the absolute abundance of the 2013 assessment to the most current estimates of the Alaskan stocks, the absolute number in this southerly range is much smaller than in the Gulf of Alaska (GOA), but higher than the Bering Sea/Aleutian Island (BSAI) stock (**Figure SO_comp**). The two smaller stocks have similar trend of decline and stabilization, whereas the higher biomass GOA stock looks to have not dropped at all over the time period considered (**Figure RSS_comp**). 
 
 
-![**Figure SO_comp. Estimates of spawning biomass (current spawning output/unfished spawning output) for the Rougheye/Blackspotted rockfish complex from the two most recent Alaska (Bering Sea/Aleutian Islands (BSAI) and Gulf of Alaska (GOA)) and the 2013 U.S. west coast stock assessment.**](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/SB_comps.png){width="75%"} 
+![**Figure SO_comp. Estimates of spawning biomass (current spawning output/unfished spawning output) for the Rougheye/Blackspotted rockfish complex from the two most recent Alaska (Bering Sea/Aleutian Islands (BSAI) and Gulf of Alaska (GOA)) and the 2013 U.S. west coast stock assessment.**](plots/SB_comps.png){width="75%"} 
 
 \
 
-![**Figure RSS_comp. Estimates of relative stock size (current spawning output/unfished spawning output) relative to 1977 (the common year in all stock assessments compared) for the Rougheye/Blackspotted rockfish complex from the two most recent Alaska (Bering Sea/Aleutian Islands (BSAI) and Gulf of Alaska (GOA)) and the 2013 U.S. west coast stock assessment.**](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/Status_comp.png){width="75%"} 
+![**Figure RSS_comp. Estimates of relative stock size (current spawning output/unfished spawning output) relative to 1977 (the common year in all stock assessments compared) for the Rougheye/Blackspotted rockfish complex from the two most recent Alaska (Bering Sea/Aleutian Islands (BSAI) and Gulf of Alaska (GOA)) and the 2013 U.S. west coast stock assessment.**](plots/Status_comp.png){width="75%"} 
 
 \
 
@@ -19,9 +19,9 @@ The 2013 stock assessment used a one sex model configuration. This was based on 
 
 \
 
-![**Figure Sex1vs2_SO. Comparison of spawning output using the 1 sex and 2 sexes set to equal values models based on the 2013 Rougheye/Blackspotted Rockfishes assessment data. The 1 sex model has double the biomass because it includes both females and males.**](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/1v2sex_spawnbio.png){width="75%"} 
+![**Figure Sex1vs2_SO. Comparison of spawning output using the 1 sex and 2 sexes set to equal values models based on the 2013 Rougheye/Blackspotted Rockfishes assessment data. The 1 sex model has double the biomass because it includes both females and males.**](plots/1v2sex_spawnbio.png){width="75%"} 
 
-![**Figure Sex1vs2_Bratio. Comparison of spawning output using the 1 sex and 2 sexes set to equal values models based on the 2013 Rougheye/Blackspotted Rockfishes assessment data.**](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/1v2sex_Bratio_uncertainty.png){width="75%"} 
+![**Figure Sex1vs2_Bratio. Comparison of spawning output using the 1 sex and 2 sexes set to equal values models based on the 2013 Rougheye/Blackspotted Rockfishes assessment data.**](plots/1v2sex_Bratio_uncertainty.png){width="75%"} 
 
 \
 
@@ -35,12 +35,12 @@ Defining fleets is largely based on differing fleet selectivity (i.e., how the f
 4. Dead discard trawl
 5. Dead discard non-trawl
 
-In 2013 assessment, fisheries removals were split among three fleets –trawl, hook-and-line and at-sea hake fishery bycatch.  For the first two fleets (trawl and hook-and-line), removals were divided between landings and discards, with selectivity and retention curves estimated within the model. 
+In 2013 assessment, fisheries removals were split among three fleets â€“trawl, hook-and-line and at-sea hake fishery bycatch.  For the first two fleets (trawl and hook-and-line), removals were divided between landings and discards, with selectivity and retention curves estimated within the model. 
 
 For this assessment, we plan to treat discards in trawl and non-trawl fisheries as separate fleets from landings fleets. This approach provides several advantages, including:
 
 * With separate discard fleets, we can easily track relative amounts of landings and discards within a fishery (they are not being combined into the total catch).
-* This approach provides more flexibility to explore different selectivity assumptions for both landed and discarded fish –dome-shaped vs asymptotic, mirroring one to the other, etc.
+* This approach provides more flexibility to explore different selectivity assumptions for both landed and discarded fish â€“dome-shaped vs asymptotic, mirroring one to the other, etc.
 * We can easily compare how similar (or different) selection curves for retained and discarded fish (easier than in case of selectivity and retention curves estimated within a single fleet).
 * The biological data for landings and discards are collected independently (port sampling vs on-board observers), using different sampling approaches. Treating landings and discards as separate fleets in the model allows us to weight these data separately as well, to balance the representation of samples.
 
@@ -50,8 +50,8 @@ We plan on using a length-based selectivity curve for all fleets for the current
 
 \
 
-![**Figure Discard_1. Comparison of spawning output using retention curves or discard fleets using the 2013 Rougheye/Blackspotted Rockfishes assessment.**](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/compare1_spawnbio__discard_fleets.png){width="75%"} 
+![**Figure Discard_1. Comparison of spawning output using retention curves or discard fleets using the 2013 Rougheye/Blackspotted Rockfishes assessment.**](plots/compare1_spawnbio__discard_fleets.png){width="75%"} 
 
-![**Figure Discard_2. Comparison of relative spawning output using retention curves or discard fleets using the 2013 Rougheye/Blackspotted Rockfishes assessment.**](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/compare3_Bratio_discard_fleets.png){width="75%"} 
+![**Figure Discard_2. Comparison of relative spawning output using retention curves or discard fleets using the 2013 Rougheye/Blackspotted Rockfishes assessment.**](plots/compare3_Bratio_discard_fleets.png){width="75%"} 
 
 \

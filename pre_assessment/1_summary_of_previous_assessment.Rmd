@@ -9,9 +9,9 @@ More than 10 years have passed from the last assessment and in that time, the mo
 
 \
 
-![**Figure SO_2013. Estimates of relative stock size (current spawning output/unfished spawning output) for the Rougheye/Blackspotted rockfish complex in U.S. west coast waters from the 2013 assessment, and compared to the using the same data in the newest version of SS3 (3.330.22.1). Shading denotes 95% confidence intervals.**](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/compare4_Bratio_uncertainty.png){width="75%"} 
+![**Figure SO_2013. Estimates of relative stock size (current spawning output/unfished spawning output) for the Rougheye/Blackspotted rockfish complex in U.S. west coast waters from the 2013 assessment, and compared to the using the same data in the newest version of SS3 (3.330.22.1). Shading denotes 95% confidence intervals.**](plots/compare4_Bratio_uncertainty.png){width="75%"} 
 
-![**Figure RSS_2013. Estimates of spawning biomass for the Rougheye/Blackspotted rockfish complex in U.S. west coast waters from the 2013 assessment, and compared to the same data in the newest version of SS3 (3.330.22.1). Shading denotes 95% confidence intervals.**](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/compare2_spawnbio_uncertainty.png){width="75%"} 
+![**Figure RSS_2013. Estimates of spawning biomass for the Rougheye/Blackspotted rockfish complex in U.S. west coast waters from the 2013 assessment, and compared to the same data in the newest version of SS3 (3.330.22.1). Shading denotes 95% confidence intervals.**](plots/compare2_spawnbio_uncertainty.png){width="75%"} 
 
 \
 
