@@ -2,6 +2,8 @@ library(tidyverse)
 library(pacfintools)
 library(nwfscSurvey)
 library(r4ss)
+library(here)
+library(readr)
 
 load(here::here("data/data_raw/PacFIN.RDBD.bds.14.Aug.2026.RData")) 
 #load(here::here("data/data_raw/PacFIN.RDBD.CompFT.14.Aug.2026.RData")) 
@@ -200,3 +202,24 @@ ggplot2::ggsave(
   width = 10,
   height = 8
 )
+
+
+############################################################################
+
+com_length_comps_expanded_f <- read_csv(here::here("data/data_processed/com_length_age_comps/data-commercial-comps-lengths-catch-expanded.csv")) |>
+  mutate(type = "landings") |>
+  dplyr::select(year, type, `f14`:`f78`) |>
+  tidyr::pivot_longer(cols = c(-year, -type), names_to = "length", values_to = "freq") |>
+  dplyr::mutate(length = gsub("f", "", length)) |>
+  dplyr::group_by(year) |>
+  dplyr::mutate(
+    freq = freq / sum(freq),
+    length = as.numeric(length)
+  )
+
+plot_com_length_comps_expanded_f <- com_length_comps_expanded_f |>
+  dplyr::filter(freq > 0)
+p_lets_see <- 
+  ggplot2::ggplot(plot_com_length_comps_expanded_f, aes(x = year, y = length, col = type, size = freq)) +
+  ggplot2::geom_point(position = position_dodge(0.5))
+
