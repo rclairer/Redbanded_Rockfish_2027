@@ -208,9 +208,22 @@ ggplot2::ggsave(
 
 com_length_comps_expanded_f <- read_csv(here::here("data/data_processed/com_length_age_comps/data-commercial-comps-lengths-catch-expanded.csv")) |>
   mutate(type = "landings") |>
-  dplyr::select(year, type, `f14`:`f78`) |>
-  tidyr::pivot_longer(cols = c(-year, -type), names_to = "length", values_to = "freq") |>
+  mutate(sex = "female") |>
+  dplyr::select(year, type, sex, fleet, `f14`:`f78`) |>
+  tidyr::pivot_longer(cols = c(-year, -type, -sex, -fleet), names_to = "length", values_to = "freq") |>
   dplyr::mutate(length = gsub("f", "", length)) |>
+  dplyr::group_by(year) |>
+  dplyr::mutate(
+    freq = freq / sum(freq),
+    length = as.numeric(length)
+  )
+
+com_length_comps_expanded_m <- read_csv(here::here("data/data_processed/com_length_age_comps/data-commercial-comps-lengths-catch-expanded.csv")) |>
+  mutate(type = "landings") |>
+  mutate(sex = "male") |>
+  dplyr::select(year, type, sex, fleet, `m14`:`m78`) |>
+  tidyr::pivot_longer(cols = c(-year, -type, -sex, -fleet), names_to = "length", values_to = "freq") |>
+  dplyr::mutate(length = gsub("m", "", length)) |>
   dplyr::group_by(year) |>
   dplyr::mutate(
     freq = freq / sum(freq),
@@ -219,7 +232,49 @@ com_length_comps_expanded_f <- read_csv(here::here("data/data_processed/com_leng
 
 plot_com_length_comps_expanded_f <- com_length_comps_expanded_f |>
   dplyr::filter(freq > 0)
-p_lets_see <- 
+p_com_f <- 
   ggplot2::ggplot(plot_com_length_comps_expanded_f, aes(x = year, y = length, col = type, size = freq)) +
   ggplot2::geom_point(position = position_dodge(0.5))
+
+plot_com_length_comps_expanded_m <- com_length_comps_expanded_m |>
+  dplyr::filter(freq > 0)
+p_com_m <- 
+  ggplot2::ggplot(plot_com_length_comps_expanded_m, aes(x = year, y = length, col = type, size = freq)) +
+  ggplot2::geom_point(position = position_dodge(0.5))
+
+plot_com_f_and_m <- rbind(com_length_comps_expanded_f, com_length_comps_expanded_m) |>
+  dplyr::filter(freq > 0)
+p_com_f_and_m <- 
+  ggplot2::ggplot(plot_com_f_and_m, aes(x = year, y = length, col = sex, size = freq)) +
+  ggplot2::geom_point(position = position_dodge(0.5)) +
+  theme_bw()
+
+p_com_f_fleet <- 
+  ggplot2::ggplot(plot_com_length_comps_expanded_f, aes(x = year, y = length, col = fleet, size = freq)) +
+  ggplot2::geom_point(position = position_dodge(1))
+
+com_length_comps_expanded_DISCARDS <- read_csv(here::here("data/data_processed/wcgop/recommended/wcgop_discard_lengths.csv")) |>
+  dplyr::mutate(type = "discards") |>
+  dplyr::mutate(sex = "unsexed") |>
+  dplyr::mutate(fleet =
+                dplyr::recode(
+                  fleet,
+                  "fixed-gear-coastwide" = "NONTWL", 
+                       "trawl-coastwide" = "TWL")) |>
+  dplyr::select(year, type, sex, fleet, `u12`:`u60`) |>
+  tidyr::pivot_longer(cols = c(-year, -type, -sex, -fleet), names_to = "length", values_to = "freq") |>
+  dplyr::mutate(length = gsub("u", "", length)) |>
+  dplyr::group_by(year) |>
+  dplyr::mutate(
+    freq = freq / sum(freq),
+    length = as.numeric(length)
+  )
+
+#only female
+plot_com_landing_discards <- rbind(com_length_comps_expanded_f, com_length_comps_expanded_DISCARDS) |>
+  dplyr::filter(freq > 0)
+
+p_com_landings_discards_fleet <- 
+  ggplot2::ggplot(plot_com_landing_discards, aes(x = year, y = length, shape = type, col = fleet, size = freq)) +
+  ggplot2::geom_point(position = position_dodge(1))
 
