@@ -18,19 +18,19 @@ One challenge to estimating natural mortality within the model is the interactio
 
 \
 
-![Figure M. Natural mortality curves by age in years for values of natural mortality used in various Rougheye/Blackspotted Rockfish stock assessments. Dots indicate the range of assumed maximum ages using the equation from Hamel and Cope 2022.](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/M_values.png){width="75%"} 
+![Figure M. Natural mortality curves by age in years for values of natural mortality used in various Rougheye/Blackspotted Rockfish stock assessments. Dots indicate the range of assumed maximum ages using the equation from Hamel and Cope 2022.](plots/M_values.png){width="75%"} 
 
 \
 
-![Figure CC_Z. Catch curve (log abundance by age) analysis on aggregated ages over all age sources by sex (black points). The peak selected age was 21 for both sexes, so the linear model was run from age 21 until the oldest age (red points). The slope of the linear model is equal to the estimate of an aggregate total mortality (Z).](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/Catch_curve_plot_FM.png){width="75%"} 
+![Figure CC_Z. Catch curve (log abundance by age) analysis on aggregated ages over all age sources by sex (black points). The peak selected age was 21 for both sexes, so the linear model was run from age 21 until the oldest age (red points). The slope of the linear model is equal to the estimate of an aggregate total mortality (Z).](plots/Catch_curve_plot_FM.png){width="75%"} 
 
 \
 
-![Figure CC_Z_100. Catch curve (log abundance by age) analysis on aggregated ages over all age sources by sex (black points). The peak selected age was 21 for both sexes with a max age of 100, so the linear model was run from age 21 until age 100 (red points). The slope of the linear model is equal to the estimate of an aggregate total mortality (Z).](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/Catch_curve_plot_FM_21_100.png){width="75%"} 
+![Figure CC_Z_100. Catch curve (log abundance by age) analysis on aggregated ages over all age sources by sex (black points). The peak selected age was 21 for both sexes with a max age of 100, so the linear model was run from age 21 until age 100 (red points). The slope of the linear model is equal to the estimate of an aggregate total mortality (Z).](plots/Catch_curve_plot_FM_21_100.png){width="75%"} 
 
 \
 
-![Figure CC_Z_80. Catch curve (log abundance by age) analysis on aggregated ages over all age sources by sex (black points). The peak selected age was 21 for both sexes with a max age of 80, so the linear model was run from age 21 until age 80 (red points). The slope of the linear model is equal to the estimate of an aggregate total mortality (Z).](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/Catch_curve_plot_FM_21_80.png){width="75%"} 
+![Figure CC_Z_80. Catch curve (log abundance by age) analysis on aggregated ages over all age sources by sex (black points). The peak selected age was 21 for both sexes with a max age of 80, so the linear model was run from age 21 until age 80 (red points). The slope of the linear model is equal to the estimate of an aggregate total mortality (Z).](plots/Catch_curve_plot_FM_21_80.png){width="75%"} 
 
 \
 
@@ -43,19 +43,19 @@ The coefficient of variation (CV) of length by age and sex are shown in Figure A
 
 We note that the growth values being estimated in our data are notably different than those used in Alaska. For instance, the growth paramters for the BSAI stock is L~$\infty$~ = 51.43, k = 0.06 and t~0~ = -3.30 and L~$\infty$~ = 54.2 cm, k = 0.07, t~0~= -1.5 for the GOA population (both sex combined). These growth parameters shows a larger size and faster growth of the West Coast stock complex versus those in Alaska, though the West Coast stock complex is more similar to the GOA complex.
 
-![Figure AL_1. Age and length data, with fitted von Bertalanffy growth curves, by sex and data source for the Rougheye/Blackspotted rockfish complex. Sample sizes (N) are also provided.](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/Age_length_plot.png){width="75%"} 
+![Figure AL_1. Age and length data, with fitted von Bertalanffy growth curves, by sex and data source for the Rougheye/Blackspotted rockfish complex. Sample sizes (N) are also provided.](plots/Age_length_plot.png){width="75%"} 
 
 \
 Table AL_1. Estimated von Bertalanffy growth parameters (and standard deviations) from the currently available data based on different data sources. 
 
 ```{r, echo=FALSE, warning=FALSE}
 #library(flextable) 
-#flextable(read.csv("C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/IGOR Fitting Growth Curves_4_table.csv"))
-read.csv("C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/IGOR Fitting Growth Curves_4_table.csv")
+#flextable(read.csv("plots/IGOR Fitting Growth Curves_4_table.csv"))
+read.csv("plots/IGOR Fitting Growth Curves_4_table.csv")
 ```
 \
 
-![Figure AL_2. Coefficient of variation by age and sex for all sources of Rougheye/Blackspotted rockfishes ages. Sample sizes (N) are also indicated by size of the point. The line is a smoothed loess (polynomial) line that gives a moving average of CV by age and sex.](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/Lt_age_CV_FM.png){width="75%"} 
+![Figure AL_2. Coefficient of variation by age and sex for all sources of Rougheye/Blackspotted rockfishes ages. Sample sizes (N) are also indicated by size of the point. The line is a smoothed loess (polynomial) line that gives a moving average of CV by age and sex.](plots/Lt_age_CV_FM.png){width="75%"} 
 
 
 \
@@ -75,7 +75,7 @@ Female and male length-weight relationships were determined using data from the 
 
 \
 
-![Figure LW1. Length and weight samples by sex and data source. Lines are the power function fits by data source.](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/L_W_plots.png){width="75%"} 
+![Figure LW1. Length and weight samples by sex and data source. Lines are the power function fits by data source.](plots/L_W_plots.png){width="75%"} 
 
 \
 
@@ -88,7 +88,7 @@ These values are very similar to the previous assessment that used a combine sex
 
 \
 
-![Figure LW2. Realized length and weight relationships for female and male Rougheye/Blackspotted rockfishes.](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/F_M_ltwt_plot.png){width="75%"} 
+![Figure LW2. Realized length and weight relationships for female and male Rougheye/Blackspotted rockfishes.](plots/F_M_ltwt_plot.png){width="75%"} 
 
 
 \

@@ -8,47 +8,47 @@ Commercial length data are available for all fleets, which will allow for the es
 
 The 2013 assessment considered blocking of selectivity as well as dome-shaped selectivity for all fleets and surveys. Dome-shaped selectivity is an appropriate choice given that natural refugia in the habitats of Rougheye and Blackspotted rockfishes (based on depth and rugged habitat preference) are difficult to access and sample with the two major gear types and may explain why older, larger individuals are less present in the data. We note, though, that large and old individuals are encountered in both fisheries and surveys, so there is some selection occurring for those sizes and ages.
 
-![**Figure Lt_trawl. Length composition data by sex and year for the Rougheye/Blackspotted rockfish complex based on fish sampled in the trawl fishery. Red is female; blue is male.**](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/comp_lendat_bubflt1mkt0_page2.png){width="75%"} 
+![**Figure Lt_trawl. Length composition data by sex and year for the Rougheye/Blackspotted rockfish complex based on fish sampled in the trawl fishery. Red is female; blue is male.**](plots/comp_lendat_bubflt1mkt0_page2.png){width="75%"} 
 
 \
 
-![**Figure Lt_trawl_compare. Length composition data by year between the 2013 and 2025 assessments for the Rougheye/Blackspotted rockfish complex based on fish sampled in the trawl survey.**](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/trawl_length_comp_comparisons.png){width="75%"} 
+![**Figure Lt_trawl_compare. Length composition data by year between the 2013 and 2025 assessments for the Rougheye/Blackspotted rockfish complex based on fish sampled in the trawl survey.**](plots/trawl_length_comp_comparisons.png){width="75%"} 
 
 \
 
-![**Figure Lt_trawl_discard. Length composition data by sex and year for the Rougheye/Blackspotted rockfish complex based on dead discarded fish in the trawl fishery.**](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/comp_lendat_bubflt8mkt0.png){width="75%"} 
+![**Figure Lt_trawl_discard. Length composition data by sex and year for the Rougheye/Blackspotted rockfish complex based on dead discarded fish in the trawl fishery.**](plots/comp_lendat_bubflt8mkt0.png){width="75%"} 
 
 \
 
-![**Figure Lt_trawl_discard_compare. Length composition data by year between the 2013 and 2025 assessments for the Rougheye/Blackspotted rockfish complex based on dead discarded fish sampled in the trawl survey.**](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/discard_trawl_length_comp_comparisons.png){width="75%"} 
+![**Figure Lt_trawl_discard_compare. Length composition data by year between the 2013 and 2025 assessments for the Rougheye/Blackspotted rockfish complex based on dead discarded fish sampled in the trawl survey.**](plots/discard_trawl_length_comp_comparisons.png){width="75%"} 
 
 \
 
-![**Figure Lt_nontrawl. Length composition data by sex and year for the Rougheye/Blackspotted rockfish complex based on fish sampled in the non-trawl fishery. Red is female; blue is male.**](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/comp_lendat_bubflt2mkt0_page2.png){width="75%"} 
+![**Figure Lt_nontrawl. Length composition data by sex and year for the Rougheye/Blackspotted rockfish complex based on fish sampled in the non-trawl fishery. Red is female; blue is male.**](plots/comp_lendat_bubflt2mkt0_page2.png){width="75%"} 
 
 \
 
-![**Figure Lt_nontrawl_compare. Length composition data by year between the 2013 and 2025 assessments for the Rougheye/Blackspotted rockfish complex based on fish sampled in the non-trawl survey.**](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/HKL_length_comp_comparisons.png){width="75%"} 
+![**Figure Lt_nontrawl_compare. Length composition data by year between the 2013 and 2025 assessments for the Rougheye/Blackspotted rockfish complex based on fish sampled in the non-trawl survey.**](plots/HKL_length_comp_comparisons.png){width="75%"} 
 
 \
 
-![**Figure Lt_nontrawl_discard. Length composition data by sex and year for the Rougheye/Blackspotted rockfish complex based on dead discarded fish in the non-trawl fishery.**](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/comp_lendat_bubflt9mkt0.png){width="75%"} 
+![**Figure Lt_nontrawl_discard. Length composition data by sex and year for the Rougheye/Blackspotted rockfish complex based on dead discarded fish in the non-trawl fishery.**](plots/comp_lendat_bubflt9mkt0.png){width="75%"} 
 
 \
 
-![**Figure Lt_nontrawl_discard_compare. Length composition data by year between the 2013 and 2025 assessments for the Rougheye/Blackspotted rockfish complex based on dead discarded fish sampled in the non-trawl survey.**](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/discard_HKL_length_comp_comparisons.png){width="75%"} 
+![**Figure Lt_nontrawl_discard_compare. Length composition data by year between the 2013 and 2025 assessments for the Rougheye/Blackspotted rockfish complex based on dead discarded fish sampled in the non-trawl survey.**](plots/discard_HKL_length_comp_comparisons.png){width="75%"} 
 
 \
 
-![**Figure Lt_ashop. Length composition data by sex and year for the Rougheye/Blackspotted rockfish complex based on fish sampled in the at-sea hake fishery. Red is female; blue is male.**](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/comp_lendat_bubflt3mkt0.png){width="75%"} 
+![**Figure Lt_ashop. Length composition data by sex and year for the Rougheye/Blackspotted rockfish complex based on fish sampled in the at-sea hake fishery. Red is female; blue is male.**](plots/comp_lendat_bubflt3mkt0.png){width="75%"} 
 
 \
 
-![**Figure Lt_ashop_compare. Length composition data by year between the 2013 and 2025 assessments for the Rougheye/Blackspotted rockfish complex based on fish sampled in the at-sea hake fishery.**](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/ashop_length_comp_comparisons.png){width="75%"} 
+![**Figure Lt_ashop_compare. Length composition data by year between the 2013 and 2025 assessments for the Rougheye/Blackspotted rockfish complex based on fish sampled in the at-sea hake fishery.**](plots/ashop_length_comp_comparisons.png){width="75%"} 
 
 \
 
-![**Figure Lt_agg. Aggregated length composition data over all years by year, sex, and fleet for the Rougheye/Blackspotted rockfish complex.**](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/comp_lendat__aggregated_across_time.png){width="75%"} 
+![**Figure Lt_agg. Aggregated length composition data over all years by year, sex, and fleet for the Rougheye/Blackspotted rockfish complex.**](plots/comp_lendat__aggregated_across_time.png){width="75%"} 
 
 \
 
@@ -59,27 +59,27 @@ Three of the four surveys have length composition data that allow for estimation
 
 \
 
-![**Figure Lt_tri. Length composition data by sex and year for the Rougheye/Blackspotted rockfish complex based on fish sampled in the Triennial bottom trawl survey. Red is female; blue is male.**](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/comp_lendat_bubflt4mkt0.png){width="75%"} 
+![**Figure Lt_tri. Length composition data by sex and year for the Rougheye/Blackspotted rockfish complex based on fish sampled in the Triennial bottom trawl survey. Red is female; blue is male.**](plots/comp_lendat_bubflt4mkt0.png){width="75%"} 
 
 \
 
-![**Figure Lt_tri_compare. Length composition data by year between the 2013 and 2025 assessments for the Rougheye/Blackspotted rockfish complex based on fish sampled in the Triennial bottom trawl survey.**](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/triennial_length_comp_comparisons.png){width="75%"} 
+![**Figure Lt_tri_compare. Length composition data by year between the 2013 and 2025 assessments for the Rougheye/Blackspotted rockfish complex based on fish sampled in the Triennial bottom trawl survey.**](plots/triennial_length_comp_comparisons.png){width="75%"} 
 
 \
 
-![**Figure Lt_AKslope. Length composition data by sex and year for the Rougheye/Blackspotted rockfish complex based on fish sampled in the Alaska Fishery Science Center slope survey. Red is female; blue is male.**](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/comp_lendat_bubflt5mkt0.png){width="75%"} 
+![**Figure Lt_AKslope. Length composition data by sex and year for the Rougheye/Blackspotted rockfish complex based on fish sampled in the Alaska Fishery Science Center slope survey. Red is female; blue is male.**](plots/comp_lendat_bubflt5mkt0.png){width="75%"} 
 
 \
 
-![**Figure Lt_AKslope_compare. Length composition data by year between the 2013 and 2025 assessments for the Rougheye/Blackspotted rockfish complex based on fish sampled in the Alaska Fishery Science Center slope survey.**](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/AK_slope_length_comp_comparisons.png){width="75%"} 
+![**Figure Lt_AKslope_compare. Length composition data by year between the 2013 and 2025 assessments for the Rougheye/Blackspotted rockfish complex based on fish sampled in the Alaska Fishery Science Center slope survey.**](plots/AK_slope_length_comp_comparisons.png){width="75%"} 
 
 \
 
-![**Figure Lt_WCGBTS. Length composition data by sex and year for the Rougheye/Blackspotted rockfish complex based on fish sampled in the West Coast Groundfish Bottom Trawl Survey. Red is female; blue is male.**](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/comp_lendat_bubflt7mkt0.png){width="75%"} 
+![**Figure Lt_WCGBTS. Length composition data by sex and year for the Rougheye/Blackspotted rockfish complex based on fish sampled in the West Coast Groundfish Bottom Trawl Survey. Red is female; blue is male.**](plots/comp_lendat_bubflt7mkt0.png){width="75%"} 
 
 \
 
-![**Figure Lt_WCGBTS_compare. Length composition data by year between the 2013 and 2025 assessments for the Rougheye/Blackspotted rockfish complex based on fish sampled in the West Coast Groundfish Bottom Trawl Survey.**](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/nwfsc_length_comp_comparisons.png){width="75%"} 
+![**Figure Lt_WCGBTS_compare. Length composition data by year between the 2013 and 2025 assessments for the Rougheye/Blackspotted rockfish complex based on fish sampled in the West Coast Groundfish Bottom Trawl Survey.**](plots/nwfsc_length_comp_comparisons.png){width="75%"} 
 
 \
 
@@ -96,7 +96,7 @@ For the 2025 stock assessment, we use the equation based on the number of trips 
 
 If N~fish~/N~trips~ is < 44:  $N_{eff} = N_{trips} + 0.138 * N_{fish}$
 
-If N~fish~/N~trips~ is ≥ 44:  $N_{eff} = 7.06 * N_{trips}$
+If N~fish~/N~trips~ is â‰¥ 44:  $N_{eff} = 7.06 * N_{trips}$
 
 </center>
 
@@ -110,11 +110,11 @@ Input effective sample sizes for each fishing (**Figure Neff_FD**) and survey (*
 
 \
 
-![**Figure Neff_FD. Input effective sample sizes by year and fishing fleet. Shape color indicates whether samples were unsexed or sexed. Bars show the input samples sizes for the 2025 assessment; blue dots are the 2013 input sample sizes.**](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/Neff_FD.png){width="75%"} 
+![**Figure Neff_FD. Input effective sample sizes by year and fishing fleet. Shape color indicates whether samples were unsexed or sexed. Bars show the input samples sizes for the 2025 assessment; blue dots are the 2013 input sample sizes.**](plots/Neff_FD.png){width="75%"} 
 
 \
 
-![**Figure Neff_FI. Input effective sample sizes by year and survey. All survey samples were sexed. Bars show the input samples sizes for the 2025 assessment; blue dots are the 2013 input sample sizes. **](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/Neff_FI.png){width="75%"} 
+![**Figure Neff_FI. Input effective sample sizes by year and survey. All survey samples were sexed. Bars show the input samples sizes for the 2025 assessment; blue dots are the 2013 input sample sizes. **](plots/Neff_FI.png){width="75%"} 
 
 \
 
@@ -135,31 +135,31 @@ Age (x-axis) by length bins (y-axis) samples for each data source are shown in *
 
 \
 
-![](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/comp_condAALdat_bubflt1mkt0.png){width="45%"}<caption>
-![](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/comp_condAALdat_bubflt2mkt0.png){width="45%"}<caption>
+![](plots/comp_condAALdat_bubflt1mkt0.png){width="45%"}<caption>
+![](plots/comp_condAALdat_bubflt2mkt0.png){width="45%"}<caption>
 **Figure AgeC_trawlnon. Age composition data by sex and year for the Rougheye/Blackspotted rockfish complex based on fish sampled in the trawl (left panel) and non-trawl (right panel) fishery. Bubble size indicates composition.**
 
 \
 
-![](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/comp_condAALdat_bubflt3mkt0_page1.png){width="45%"}<caption>![](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/comp_condAALdat_bubflt3mkt0_page2.png){width="45%"} <caption>
+![](plots/comp_condAALdat_bubflt3mkt0_page1.png){width="45%"}<caption>![](plots/comp_condAALdat_bubflt3mkt0_page2.png){width="45%"} <caption>
 **Figure AgeC_ashop. Age composition data by sex and year for the Rougheye/Blackspotted rockfish complex based on fish sampled in the at-sea hake fishery. Bubble size indicates composition.**
 
 \
 
-![**Figure Age_trawl_compare. Age composition data by year between the 2013 and 2025 assessments for the Rougheye/Blackspotted rockfish complex based on fish sampled in the trawl fishery.**](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/trawl_age_comp_comparisons.png){width="75%"} 
+![**Figure Age_trawl_compare. Age composition data by year between the 2013 and 2025 assessments for the Rougheye/Blackspotted rockfish complex based on fish sampled in the trawl fishery.**](plots/trawl_age_comp_comparisons.png){width="75%"} 
 
 \
 
-![**Figure Age_ashop_compare. Age composition data by year between the 2013 and 2025 assessments for the Rougheye/Blackspotted rockfish complex based on fish sampled in the at-sea-hake fishery.**](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/ashop_age_comp_comparisons.png){width="75%"} 
+![**Figure Age_ashop_compare. Age composition data by year between the 2013 and 2025 assessments for the Rougheye/Blackspotted rockfish complex based on fish sampled in the at-sea-hake fishery.**](plots/ashop_age_comp_comparisons.png){width="75%"} 
 
 \
 
-![](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/comp_condAALdat_bubflt7mkt0_page1.png){width="33%"}<caption>![](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/comp_condAALdat_bubflt7mkt0_page2.png){width="33%"}<caption>![](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/comp_condAALdat_bubflt7mkt0_page3.png){width="33%"} <caption>
+![](plots/comp_condAALdat_bubflt7mkt0_page1.png){width="33%"}<caption>![](plots/comp_condAALdat_bubflt7mkt0_page2.png){width="33%"}<caption>![](plots/comp_condAALdat_bubflt7mkt0_page3.png){width="33%"} <caption>
 **Figure AgeC_wcgbts. Age composition data by sex and year for the Rougheye/Blackspotted rockfish complex based on fish sampled in the WCGBTS. Bubble size indicates composition.**
 
 \
 
-![**Figure Age_WCGBTS_compare. Age composition data by year between the 2013 and 2025 assessments for the Rougheye/Blackspotted rockfish complex based on fish sampled in the West Coast Groundfish Bottom Trawl Survey.**](C:/Users/Jason.Cope/Documents/Github/REBS-2025/docs/Pre_assessment/plots/nwfsc_age_comp_comparisons.png){width="75%"} 
+![**Figure Age_WCGBTS_compare. Age composition data by year between the 2013 and 2025 assessments for the Rougheye/Blackspotted rockfish complex based on fish sampled in the West Coast Groundfish Bottom Trawl Survey.**](plots/nwfsc_age_comp_comparisons.png){width="75%"} 
 
 \
 
