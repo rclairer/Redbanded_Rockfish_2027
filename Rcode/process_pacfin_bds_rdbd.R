@@ -230,6 +230,20 @@ com_length_comps_expanded_m <- read_csv(here::here("data/data_processed/com_leng
     length = as.numeric(length)
   )
 
+com_length_comps_combined <- rbind(com_length_comps_expanded_f, com_length_comps_expanded_m) |>
+  dplyr::group_by(year, type, fleet, length) %>%
+  dplyr::summarise(freq_combined = mean(freq, na.rm = TRUE))
+
+com_length_comps_combined <- com_length_comps_combined %>%
+  dplyr::rename(freq = freq_combined)
+
+plot_com_length_comps_combined <- com_length_comps_combined |>
+  dplyr::filter(freq > 0)
+p_com_combined <- 
+  ggplot2::ggplot(plot_com_length_comps_combined, aes(x = year, y = length, col = fleet, size = freq)) +
+  ggplot2::geom_point(position = position_dodge(1))+
+  ggplot2::theme_bw()
+
 plot_com_length_comps_expanded_f <- com_length_comps_expanded_f |>
   dplyr::filter(freq > 0)
 p_com_f <- 
@@ -270,11 +284,29 @@ com_length_comps_expanded_DISCARDS <- read_csv(here::here("data/data_processed/w
     length = as.numeric(length)
   )
 
-#only female
-plot_com_landing_discards <- rbind(com_length_comps_expanded_f, com_length_comps_expanded_DISCARDS) |>
-  dplyr::filter(freq > 0)
+plot_com_landing_discards <- rbind(com_length_comps_combined, com_length_comps_expanded_DISCARDS) |>
+  dplyr::filter(freq > 0) %>%
+  dplyr::filter(fleet != "MID") #ignoring mid for now
 
 p_com_landings_discards_fleet <- 
-  ggplot2::ggplot(plot_com_landing_discards, aes(x = year, y = length, shape = type, col = fleet, size = freq)) +
-  ggplot2::geom_point(position = position_dodge(1))
+  ggplot2::ggplot(plot_com_landing_discards, aes(x = year, y = length, col = type, size = freq)) +
+  ggplot2::geom_point(position = position_dodge(1)) +
+  ggplot2::facet_wrap(~fleet)
 
+plot_com_landing_discards_NONTWL <- rbind(com_length_comps_combined, com_length_comps_expanded_DISCARDS) |>
+  dplyr::filter(freq > 0) %>%
+  dplyr::filter(fleet == "NONTWL")
+
+p_com_landings_discards_fleet_NONTWL <- 
+  ggplot2::ggplot(plot_com_landing_discards_NONTWL, aes(x = year, y = length, col = type, size = freq)) +
+  ggplot2::geom_point(position = position_dodge(1)) +
+  ggplot2::theme_bw()
+
+plot_com_landing_discards_TWL <- rbind(com_length_comps_combined, com_length_comps_expanded_DISCARDS) |>
+  dplyr::filter(freq > 0) %>%
+  dplyr::filter(fleet == "TWL")
+
+p_com_landings_discards_fleet_TWL <- 
+  ggplot2::ggplot(plot_com_landing_discards_TWL, aes(x = year, y = length, col = type, size = freq)) +
+  ggplot2::geom_point(position = position_dodge(1)) +
+  ggplot2::theme_bw()
