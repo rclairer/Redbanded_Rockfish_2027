@@ -4,6 +4,7 @@ title: "2027 Pre-assessment workshop for Redbanded rockfish in waters off the US
 author: 
   - R. Claire Rosemond, Northwest Fisheries Science Center, claire.rosemond@noaa.gov
   - Jason M. Cope, Northwest Fisheries Science Center, jason.cope@noaa.gov
+  - Aaron Berger, Northwest Fisheries Science Center, aaron.berger@noaa.gov
   - Fabio P. Caltabellotta, Washington Department of Fish and Wildlife, fabio.priorcaltabellotta@dfw.wa.gov 
   - Alison D. Whitman, Oregon Department of Fish and Wildlife, alison.d.whitman@odfw.oregon.gov
 date: "`r Sys.Date()`"
