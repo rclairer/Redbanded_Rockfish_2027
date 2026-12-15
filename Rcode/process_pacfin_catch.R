@@ -47,3 +47,16 @@ dplyr::mutate(
   )
     
 save(pacfin_catch, file = here::here("data/data_processed/com_length_age_comps/pacfin_catch_aggregated.rda"))
+
+
+#plots
+load("C:/Users/Claire.Rosemond/Documents/GitHub/Redbanded_Rockfish_2027/data/data_processed/com_catch_recent/pacfin_catch_aggregated.rda")
+
+plot_com_recent_catch <- ggplot(pacfin_catch, aes( x = Year, y = landings_mt, fill = fleet)) + 
+  geom_col() +
+  labs(
+    x = "Year",
+    y = "Landings (mt)",
+    fill = "Fleet",
+  )+
+  theme_bw()
