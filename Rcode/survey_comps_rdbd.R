@@ -568,3 +568,137 @@ nwfscSurvey::plot_weight_length(
   dir = dir_comps_tri,
   add_save_name = "Triennial"
 )
+
+
+###############################################################
+#length freq plots and comparisons
+wcgbts_length_comps_expanded_f <- read_csv(here::here("data/data_processed/survey_comps/wcgbts/expanded/length_cm_sexed_expanded_8_72_redbanded_rockfish_groundfish_slope_and_shelf_combination_survey.csv")) |>
+  mutate(type = "survey") |>
+  mutate(sex = "female") |>
+  mutate(fleet = "wcgbts") |>
+  dplyr::select(year, type, sex, fleet, `f8`:`f72`) |>
+  tidyr::pivot_longer(cols = c(-year, -type, -sex, -fleet), names_to = "length", values_to = "freq") |>
+  dplyr::mutate(length = gsub("f", "", length)) |>
+  dplyr::group_by(year) |>
+  dplyr::mutate(
+    freq = freq / sum(freq),
+    length = as.numeric(length)
+  )
+
+wcgbts_length_comps_expanded_m <- read_csv(here::here("data/data_processed/survey_comps/wcgbts/expanded/length_cm_sexed_expanded_8_72_redbanded_rockfish_groundfish_slope_and_shelf_combination_survey.csv")) |>
+  mutate(type = "survey") |>
+  mutate(sex = "male") |>
+  mutate(fleet = "wcgbts") |>
+  dplyr::select(year, type, sex, fleet, `m8`:`m72`) |>
+  tidyr::pivot_longer(cols = c(-year, -type, -sex, -fleet), names_to = "length", values_to = "freq") |>
+  dplyr::mutate(length = gsub("m", "", length)) |>
+  dplyr::group_by(year) |>
+  dplyr::mutate(
+    freq = freq / sum(freq),
+    length = as.numeric(length)
+  )
+
+wcgbts_length_comps_combined <- rbind(wcgbts_length_comps_expanded_f, wcgbts_length_comps_expanded_m) |>
+  dplyr::group_by(year, type, fleet, length) %>%
+  dplyr::summarise(freq_combined = mean(freq, na.rm = TRUE))
+
+wcgbts_length_comps_combined <- wcgbts_length_comps_combined %>%
+  dplyr::rename(freq = freq_combined)
+
+plot_wcgbts_length_comps_combined <- wcgbts_length_comps_combined |>
+  dplyr::filter(freq > 0)
+p_wcgbts_combined <- 
+  ggplot2::ggplot(plot_wcgbts_length_comps_combined, aes(x = year, y = length, col = fleet, size = freq)) +
+  ggplot2::geom_point(position = position_dodge(1))+
+  ggplot2::theme_bw()
+##########################################################
+#tri
+tri_length_comps_expanded_f <- read_csv(here::here("data/data_processed/survey_comps/triennial/length_cm_sexed_expanded_10_66_redbanded_rockfish_groundfish_triennial_shelf_survey.csv")) |>
+  mutate(type = "survey") |>
+  mutate(sex = "female") |>
+  mutate(fleet = "triennial") |>
+  dplyr::select(year, type, sex, fleet, `f10`:`f66`) |>
+  tidyr::pivot_longer(cols = c(-year, -type, -sex, -fleet), names_to = "length", values_to = "freq") |>
+  dplyr::mutate(length = gsub("f", "", length)) |>
+  dplyr::group_by(year) |>
+  dplyr::mutate(
+    freq = freq / sum(freq),
+    length = as.numeric(length)
+  )
+
+tri_length_comps_expanded_m <- read_csv(here::here("data/data_processed/survey_comps/triennial/length_cm_sexed_expanded_10_66_redbanded_rockfish_groundfish_triennial_shelf_survey.csv")) |>
+  mutate(type = "survey") |>
+  mutate(sex = "male") |>
+  mutate(fleet = "triennial") |>
+  dplyr::select(year, type, sex, fleet, `m10`:`m66`) |>
+  tidyr::pivot_longer(cols = c(-year, -type, -sex, -fleet), names_to = "length", values_to = "freq") |>
+  dplyr::mutate(length = gsub("m", "", length)) |>
+  dplyr::group_by(year) |>
+  dplyr::mutate(
+    freq = freq / sum(freq),
+    length = as.numeric(length)
+  )
+
+tri_length_comps_combined <- rbind(tri_length_comps_expanded_f, tri_length_comps_expanded_m) |>
+  dplyr::group_by(year, type, fleet, length) %>%
+  dplyr::summarise(freq_combined = mean(freq, na.rm = TRUE))
+
+tri_length_comps_combined <- tri_length_comps_combined %>%
+  dplyr::rename(freq = freq_combined)
+
+plot_tri_length_comps_combined <- tri_length_comps_combined |>
+  dplyr::filter(freq > 0)
+p_tri_combined <- 
+  ggplot2::ggplot(plot_tri_length_comps_combined, aes(x = year, y = length, col = fleet, size = freq)) +
+  ggplot2::geom_point(position = position_dodge(1))+
+  ggplot2::theme_bw()
+
+plot_survey_comps <- rbind(wcgbts_length_comps_combined, tri_length_comps_combined) |>
+  dplyr::filter(freq > 0)
+p_survey_comps <- 
+  ggplot2::ggplot(plot_survey_comps, aes(x = year, y = length, col = fleet, size = freq)) +
+  ggplot2::geom_point(position = position_dodge(0.5)) +
+  theme_bw()
+
+#wcgbts vs commercial trawl
+
+com_length_comps_expanded_f <- read_csv(here::here("data/data_processed/com_length_age_comps/data-commercial-comps-lengths-catch-expanded.csv")) |>
+  mutate(type = "landings") |>
+  mutate(sex = "female") |>
+  dplyr::select(year, type, sex, fleet, `f14`:`f78`) |>
+  tidyr::pivot_longer(cols = c(-year, -type, -sex, -fleet), names_to = "length", values_to = "freq") |>
+  dplyr::mutate(length = gsub("f", "", length)) |>
+  dplyr::group_by(year) |>
+  dplyr::mutate(
+    freq = freq / sum(freq),
+    length = as.numeric(length)
+  )
+
+com_length_comps_expanded_m <- read_csv(here::here("data/data_processed/com_length_age_comps/data-commercial-comps-lengths-catch-expanded.csv")) |>
+  mutate(type = "landings") |>
+  mutate(sex = "male") |>
+  dplyr::select(year, type, sex, fleet, `m14`:`m78`) |>
+  tidyr::pivot_longer(cols = c(-year, -type, -sex, -fleet), names_to = "length", values_to = "freq") |>
+  dplyr::mutate(length = gsub("m", "", length)) |>
+  dplyr::group_by(year) |>
+  dplyr::mutate(
+    freq = freq / sum(freq),
+    length = as.numeric(length)
+  )
+
+com_length_comps_combined <- rbind(com_length_comps_expanded_f, com_length_comps_expanded_m) |>
+  dplyr::group_by(year, type, fleet, length) %>%
+  dplyr::summarise(freq_combined = mean(freq, na.rm = TRUE))
+
+com_length_comps_combined <- com_length_comps_combined %>%
+  dplyr::rename(freq = freq_combined)
+
+plot_com_landing_TWL <- com_length_comps_combined |>
+  dplyr::filter(fleet == "TWL")
+
+plot_com_TWL_wcgbts_comps <- rbind(plot_com_landing_TWL, wcgbts_length_comps_combined) |>
+  dplyr::filter(freq > 0)
+p_com_TWL_wcgbts_comps <- 
+  ggplot2::ggplot(plot_com_TWL_wcgbts_comps, aes(x = year, y = length, col = fleet, size = freq)) +
+  ggplot2::geom_point(position = position_dodge(1)) +
+  theme_bw()
