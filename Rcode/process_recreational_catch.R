@@ -11,6 +11,28 @@ catch_rec_2000_cleaned <- recfintools::clean_catch(data = catch_rec_2000, clean 
 #  dplyr::mutate(Source = "RecFIN") %>%
 #  dplyr::filter(!grepl("CAN|MEX|PUG", WATER_FISHED_COUNTRY_NAME)) 
 
+#Summarize by year, state, stock, and mode (even though mode will be combined)
+catch_rec_2000_processed <- catch_rec_2000_cleaned |> 
+  dplyr::group_by(year, state, mode, stock) |>
+  dplyr::summarize("total_mt" = sum(TOTAL_MORTALITY_MT, na.rm = TRUE),
+                   "retain_mt" = sum(RETAINED_MT, na.rm = TRUE),
+                   "dead_discard_mt" = sum(RELEASED_DEAD_MT, na.rm = TRUE)) |>
+  dplyr::mutate(source = "recfin", 
+                fleet = paste0(state,"_rec")) |>
+  data.frame()
+
+#Summarize by year, state, and stock
+rec_catch <- catch_recent |> 
+  dplyr::group_by(year, state, stock) |>
+  dplyr::summarize("total_mt" = sum(TOTAL_MORTALITY_MT, na.rm = TRUE),
+                   "retain_mt" = sum(RETAINED_MT, na.rm = TRUE),
+                   "dead_discard_mt" = sum(RELEASED_DEAD_MT, na.rm = TRUE)) |>
+  dplyr::mutate(source = "recfin",
+                fleet = paste0(state,"_rec")) |>
+  data.frame()
+
+
+
 load(here::here("data/data_raw/RecFIN.REDBANDED.Catch.MRFSS.24.Nov.2026.RData")) 
 #CTE008 MRFSS
 catch_rec_1980 <- catch_recfin 
