@@ -5,11 +5,11 @@ library(r4ss)
 library(here)
 library(readr)
 
-load(here::here("data/data_raw/PacFIN.RDBD.bds.14.Aug.2026.RData")) 
+load(here::here("data/data_raw/pacfin/2026-08-14/PacFIN.RDBD.bds.14.Aug.2026.RData")) 
 #load(here::here("data/data_raw/PacFIN.RDBD.CompFT.14.Aug.2026.RData")) 
 
 #path for saving
-save_dir = here::here("data/data_processed/com_length_age_comps")
+save_dir = here::here("data/data_processed/com_comps")
 
 #Bins for biological data
 #some length is in mm, will have to convert
@@ -38,8 +38,8 @@ bds_cleaned <- bds_cleaned %>%
   dplyr::filter(geargroup != "NET") %>%
   dplyr::filter(geargroup != "TLS") %>%
   dplyr::filter(geargroup != "TWS") %>%
-  mutate(fleet=replace_when(fleet, geargroup=="HKL" ~ "NONTWL"))%>%
-  mutate(fleet=replace_when(fleet, geargroup=="POT" ~ "NONTWL"))
+  mutate(fleet=replace_when(fleet, geargroup=="HKL" ~ "LINE"))%>% #NONTWL
+  mutate(fleet=replace_when(fleet, geargroup=="POT" ~ "POT")) #NONTWL
 
 #add sex column
 bds_cleaned <- bds_cleaned %>%
@@ -50,7 +50,7 @@ bds_cleaned <- bds_cleaned %>%
 #get_pacfin_expansion function from PacFIN
 
 load(here::here("data/data_processed/survey_length_weight/length_weight_parameters.rda"))#should this always be the parameters form the survey? or could it be ODFW parameters?
-load(here::here("data/data_processed/com_length_age_comps/pacfin_catch_aggregated.rda"))
+load(here::here("data/data_processed/com_catch_recent/pacfin_catch_aggregated_breakupNONTWL.rda"))
 
 formatted_pacfin_catch <- pacfin_catch |>
   pacfintools::formatCatch(
@@ -89,8 +89,8 @@ data_commercial_lengths_expanded <- pacfintools::writeComps(
 utils::write.csv(
   data_commercial_lengths_expanded,
   file = here::here(
-    "data", "data_processed","com_length_age_comps",
-    paste0("data-commercial-comps-lengths-catch-expanded.csv")#because this is second stage expansion
+    "data", "data_processed","com_comps",
+    paste0("data-commercial-comps-lengths-catch-expanded_breakupNONTWL.csv")#because this is second stage expansion
   ),
   row.names = FALSE
 )
@@ -108,8 +108,8 @@ length_trips_samples <- length_comps_long |>
 utils::write.csv(
   length_trips_samples,
   file = here::here(
-    "data", "data_processed","com_length_age_comps",
-    paste0("data-commercial-bds-n-length.csv")
+    "data", "data_processed","com_comps",
+    paste0("data-commercial-bds-n-length_breakupNONTWL.csv")
   ),
   row.names = FALSE
 )
@@ -192,12 +192,34 @@ gg <- ggplot2::ggplot(
   ggplot2::xlab("Length (cm)") +
   ggplot2::ylab("Density")
 
+n_labels <- length_sampling |>
+  dplyr::count(fleet) |>
+  dplyr::mutate(label = paste0(fleet, " (n = ", n, ")"))
+
+gg <- ggplot2::ggplot(
+  length_sampling,
+  ggplot2::aes(x = lengthcm, fill = fleet) #would add length-age source when we have age data
+) +
+  ggplot2::geom_density(alpha = 0.20) +
+  ggplot2::scale_fill_discrete(
+    labels = n_labels$label
+  )+
+#  ggplot2::facet_grid(. ~ fleet) +
+  ggplot2::theme_bw() +
+  #  ggplot2::theme(
+  #    legend.background = element_rect(fill = alpha("white", 0.1)),
+  #    text = ggplot2::element_text(size = 14),
+  #    strip.background = ggplot2::element_rect(colour = "black", fill = "white"),
+  #    legend.position = c(0.80, 0.85)
+  #  ) +
+  ggplot2::xlab("Length (cm)") +
+  ggplot2::ylab("Density")
 
 ggplot2::ggsave(
   plot = gg,
   filename = here::here(
-    "data","data_processed","com_length_age_comps",
-    "PacFIN_length_sampling_byfleet.png"
+    "data","data_processed","com_comps",
+    "PacFIN_length_sampling_byfleet_breakupNONTWL.png"
   ),
   width = 10,
   height = 8
@@ -206,7 +228,7 @@ ggplot2::ggsave(
 
 ############################################################################
 
-com_length_comps_expanded_f <- read_csv(here::here("data/data_processed/com_length_age_comps/data-commercial-comps-lengths-catch-expanded.csv")) |>
+com_length_comps_expanded_f <- read_csv(here::here("data/data_processed/com_comps/data-commercial-comps-lengths-catch-expanded_breakupNONTWL.csv")) |>
   mutate(type = "landings") |>
   mutate(sex = "female") |>
   dplyr::select(year, type, sex, fleet, `f14`:`f78`) |>
@@ -218,7 +240,7 @@ com_length_comps_expanded_f <- read_csv(here::here("data/data_processed/com_leng
     length = as.numeric(length)
   )
 
-com_length_comps_expanded_m <- read_csv(here::here("data/data_processed/com_length_age_comps/data-commercial-comps-lengths-catch-expanded.csv")) |>
+com_length_comps_expanded_m <- read_csv(here::here("data/data_processed/com_comps/data-commercial-comps-lengths-catch-expanded_breakupNONTWL.csv"))  |>
   mutate(type = "landings") |>
   mutate(sex = "male") |>
   dplyr::select(year, type, sex, fleet, `m14`:`m78`) |>
@@ -243,6 +265,17 @@ p_com_combined <-
   ggplot2::ggplot(plot_com_length_comps_combined, aes(x = year, y = length, col = fleet, size = freq)) +
   ggplot2::geom_point(position = position_dodge(1))+
   ggplot2::theme_bw()
+#each year add to 1
+
+ggplot2::ggsave(
+  plot = p_com_combined,
+  filename = here::here(
+    "data","data_processed","com_comps",
+    "com_comps_byyear_byfleet_breakupNONTWL.png"
+  ),
+  width = 12,
+  height = 6
+)
 
 plot_com_length_comps_expanded_f <- com_length_comps_expanded_f |>
   dplyr::filter(freq > 0)
@@ -267,6 +300,8 @@ p_com_f_fleet <-
   ggplot2::ggplot(plot_com_length_comps_expanded_f, aes(x = year, y = length, col = fleet, size = freq)) +
   ggplot2::geom_point(position = position_dodge(1))
 
+#DISCARDS
+#need to pull gemm to further break up NONTWL
 com_length_comps_expanded_DISCARDS <- read_csv(here::here("data/data_processed/wcgop/recommended/wcgop_discard_lengths.csv")) |>
   dplyr::mutate(type = "discards") |>
   dplyr::mutate(sex = "unsexed") |>

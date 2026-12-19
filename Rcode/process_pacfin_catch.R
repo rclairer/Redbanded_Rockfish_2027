@@ -4,7 +4,7 @@ library(nwfscSurvey)
 library(r4ss)
 
 #load(here::here("data/data_raw/PacFIN.RDBD.bds.14.Aug.2026.RData")) 
-load(here::here("data/data_raw/PacFIN.RDBD.CompFT.14.Aug.2026.RData")) 
+load(here::here("data/data_raw/pacfin/2026-08-14/PacFIN.RDBD.CompFT.14.Aug.2026.RData")) 
 
 # summary(as.factor(catch.pacfin$PACFIN_GROUP_GEAR_CODE))
 #HKL    MSC    NET    POT    TLS    TWL    TWS 
@@ -31,8 +31,8 @@ pacfin_catch <- catch.pacfin |>
   dplyr::mutate(
     fleet=case_when(PACFIN_GROUP_GEAR_CODE=="MID"~"MID",
                     PACFIN_GROUP_GEAR_CODE=="TWL"~'TWL',
-                    PACFIN_GROUP_GEAR_CODE=="HKL"~'NONTWL',
-                    PACFIN_GROUP_GEAR_CODE=="POT"~"NONTWL"
+                    PACFIN_GROUP_GEAR_CODE=="HKL"~'LINE', #NONTWL
+                    PACFIN_GROUP_GEAR_CODE=="POT"~"POT" #NONTWL
   ))|>
 dplyr::mutate(
   state = dplyr::case_when(
@@ -46,11 +46,11 @@ dplyr::mutate(
     landings_mt = sum(ROUND_WEIGHT_MTONS)
   )
     
-save(pacfin_catch, file = here::here("data/data_processed/com_length_age_comps/pacfin_catch_aggregated.rda"))
+save(pacfin_catch, file = here::here("data/data_processed/com_catch_recent/pacfin_catch_aggregated_breakupNONTWL.rda"))
 
 
 #plots
-load("C:/Users/Claire.Rosemond/Documents/GitHub/Redbanded_Rockfish_2027/data/data_processed/com_catch_recent/pacfin_catch_aggregated.rda")
+load("C:/Users/Claire.Rosemond/Documents/GitHub/Redbanded_Rockfish_2027/data/data_processed/com_catch_recent/pacfin_catch_aggregated_breakupNONTWL.rda")
 
 plot_com_recent_catch <- ggplot(pacfin_catch, aes( x = Year, y = landings_mt, fill = fleet)) + 
   geom_col() +
@@ -60,3 +60,13 @@ plot_com_recent_catch <- ggplot(pacfin_catch, aes( x = Year, y = landings_mt, fi
     fill = "Fleet",
   )+
   theme_bw()
+
+ggplot2::ggsave(
+  plot = plot_com_recent_catch,
+  filename = here::here(
+    "data","data_processed","com_catch_recent",
+    "com_catch_recent_byyear_byfleet_breakupNONTWL.png"
+  ),
+  width = 10,
+  height = 8
+)
