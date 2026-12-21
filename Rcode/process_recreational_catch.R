@@ -47,7 +47,7 @@ plot_rec_recent_catch <- ggplot(catch_rec_2000_processed_state, aes(x = year, y 
 ggplot2::ggsave(
   plot = plot_rec_recent_catch,
   filename = here::here(
-    "data","data_processed","rec_catch_recent",
+    "data","data_processed","rec_catch_all", "rec_catch_recent",
     "rec_catch_recent_byyear_bystate.png"
   ),
   width = 10,
@@ -64,7 +64,7 @@ catch_rec_2000_processed_year <- catch_rec_2000_cleaned |>
                 fleet = "rec") |>
   data.frame()
 
-save(catch_rec_2000_processed_year, file = here::here("data/data_processed/rec_catch_recent/recfin_catch_aggregated.rda"))
+save(catch_rec_2000_processed_year, file = here::here("data/data_processed/rec_catch_all/rec_catch_recent/recfin_catch_aggregated.rda"))
 
 ####################################################################################
 load(here::here("data/data_raw/recfin/RecFIN.REDBANDED.Catch.MRFSS.24.Nov.2026.RData")) 
@@ -82,13 +82,33 @@ catch_rec_1980_cleaned <- recfintools::clean_catch(data = catch_rec_1980, clean 
 #Summarize by year and state
 catch_rec_1980_processed_state <- catch_rec_1980_cleaned |> 
   dplyr::group_by(year) |>
-  #dplyr::summarize("total_mt" = sum(TOTAL_MORTALITY_MT, na.rm = TRUE), #need to figure out what the column names mean
-  #                 "retain_mt" = sum(RETAINED_MT, na.rm = TRUE), #need to figure out what the column names mean
-  #                 "dead_discard_mt" = sum(RELEASED_DEAD_MT, na.rm = TRUE)) |> #need to figure out what the column names mean
-  dplyr::mutate(source = "recfin",
+  dplyr::summarize("total_mt" = sum(WGT_AB1, na.rm = TRUE)/1000) |>
+  dplyr::mutate(source = "mrfss",
                 fleet = paste0("CA_rec")) |>
   data.frame()
 
+plot_rec_mrfss_catch <- ggplot(catch_rec_1980_processed_state, aes(x = year, y = total_mt, fill = fleet)) + 
+  geom_col() +
+  labs(
+    x = "Year",
+    y = "Landings (mt)",
+    fill = "Fleet",
+  )+
+  theme_bw()
+
+ggplot2::ggsave(
+  plot = plot_rec_mrfss_catch,
+  filename = here::here(
+    "data","data_processed","rec_catch_all", "rec_catch_mrfss",
+    "rec_catch_mrfss_byyear_bystate.png"
+  ),
+  width = 10,
+  height = 8
+)
+
+#do we need to interpolate catch in years with no info?
+
+######################################################
 
 load(here::here("data/data_raw/recfin/RecFIN.REDBANDED.Catch.Hist.24.Nov.2026.RData")) 
 #historical catch reconstructions (CTE503, CTE507, CTE508)
@@ -96,64 +116,152 @@ catch_rec_historical <- catch_recfin
 catch_rec_historical <- recfintools::clean_catch(data = catch_rec_historical, clean = FALSE)
 catch_rec_historical_cleaned <- recfintools::clean_catch(data = catch_rec_historical, clean = TRUE)
 
+load(here::here("data/data_raw/recfin/RecFIN.REDBANDED.BDS.MRFSS_SD517.24.Nov.2026.RData")) 
+#SD517 MRFSS
 
+bds_mrfss <- recfintools::clean_bds(data = bio_recfin, clean = FALSE, verbose = TRUE)
+bds_mrfss_cleaned <- recfintools::clean_bds(data = bio_recfin, clean = TRUE, verbose = TRUE)
+
+mrfss_mean_lengths <- bds_mrfss_cleaned |>
+  group_by(ST_NAME) |>
+  summarise(mean_length = mean(T_LEN, na.rm = TRUE) / 10, 
+            n = n())
+#no washington, #use the same as Oregon
+mean_len_wa <- mrfss_mean_lengths %>%
+  dplyr::filter(ST_NAME == "OREGON")
+mean_len_or <- mrfss_mean_lengths %>%
+  dplyr::filter(ST_NAME == "OREGON")
+mean_len_ca <- mrfss_mean_lengths %>%
+  dplyr::filter(ST_NAME == "CALIFORNIA")
+
+load(here::here("data/data_processed/survey_length_weight/length_weight_parameters.rda"))#should this always be the parameters form the survey? or could it be ODFW parameters?
+lw_wcgbts <- pars
+
+###WASHINGTON
 catch_rec_historical_WA_cleaned <- catch_rec_historical_cleaned$WA
+
+#Summarize by year, and state. Note the mode is UNK here
+catch_rec_historical_WA_processed <- catch_rec_historical_WA_cleaned |>
+  dplyr::group_by(year, state, mode) |>
+  dplyr::summarize("total_n" = sum(RETAINED_NUM, na.rm = TRUE)) |>
+  dplyr::mutate(
+    calc_w_mt = lw_wcgbts[lw_wcgbts$sex == "all", "A"] * 
+      (mean_len_wa$mean_length)^(lw_wcgbts[lw_wcgbts$sex == "all", "B"]) / 1000,
+    retained_mt = total_n * calc_w_mt,
+    source = "histWA",
+    fleet = paste0(state, "_rec")
+  ) |>
+  data.frame()
+
+#Add discard lengths?
+
+#OREGON
+
 catch_rec_historical_OR_cleaned <- catch_rec_historical_cleaned$OR
+
+#Use recfintools::getWeightHist() for pulling in Oregon MRFSS data to use as
+#weight calculations. Provides weights in kg by year and mode. When mode isn't
+#available, aggregates across all records. When weight data isn't available,
+#takes overall average across all records. 
+bds_mrfss_cleaned <- recfintools::clean_bds(data = bio_recfin, clean = TRUE, verbose = TRUE)
+bds_mrfss_oregon <- bds_mrfss_cleaned %>%
+  dplyr::filter(ST_NAME == "OREGON")
+
+catch_rec_historical_OR_processed <- recfintools::getWeightHist(
+  catch_data = catch_rec_historical_OR_cleaned,
+  bds_data = bds_mrfss_oregon,
+  figure = TRUE,
+  state = "OR",
+  verbose = TRUE
+)
+
+#Summarize by year, state, and mode and add stock split. Historical estimates 
+#are retained only. 
+hist_or_catch <- catch_rec_historical_OR_processed |>
+  dplyr::group_by(year, state, mode) |>
+  dplyr::mutate(retained_mt = NUMBER_OF_FISH * calc_wgt_kg/1000) |>
+  dplyr::summarize("total_n" = sum(NUMBER_OF_FISH, na.rm = TRUE),
+                   "retained_mt" = sum(retained_mt, na.rm = TRUE)) |>
+  dplyr::mutate(source = "histOR",
+                fleet = paste0(state, "_rec")) |>
+  data.frame()
+
+#Now combine over mode since total in weight in provided. Historical estimates 
+#are retained only.
+hist_or_catch <- hist_or_catch |>
+  dplyr::group_by(year, state) |>
+  dplyr::summarize("retained_mt" = sum(retained_mt, na.rm = TRUE)) |>
+  dplyr::mutate(source = "histOR",
+                fleet = paste0(state, "_rec")) |>
+  data.frame()
+
+#Add dead discard estimates? 
+
 catch_rec_historical_CA_cleaned <- catch_rec_historical_cleaned$CA
 
+hist_ca_catch <- catch_rec_historical_CA_cleaned |>
+  dplyr::group_by(year, state) |>
+  dplyr::summarize("retained_mt" = sum(RETAINED_MT, na.rm = TRUE)) |>
+  dplyr::mutate(source = "histCA",
+                fleet = paste0(state, "_rec")) |>
+  data.frame()
+
+##############################################################################
+#combine all datasets
+
+var_names <- c("year", "fleet", "catch", "source")
+
+catch_rec <- dplyr::bind_rows(
+  hist_ca_catch |>
+    dplyr::rename(catch = retained_mt)|>
+    dplyr::select(all_of(var_names)),
+  catch_rec_historical_WA_processed |> 
+    dplyr::rename(catch = retained_mt) |>
+    dplyr::select(all_of(var_names)),
+  hist_or_catch |> 
+    dplyr::rename(catch = retained_mt) |>
+    dplyr::select(all_of(var_names)),
+  catch_rec_1980_processed_state |> #mrfss
+    dplyr::filter(year > 1980) |> #what to do with 1980
+    dplyr::rename(catch = total_mt) |>
+    dplyr::select(all_of(var_names)),
+  catch_rec_2000_processed_state |> 
+    dplyr::rename(catch = total_mt) |>
+    dplyr::select(all_of(var_names))
+) |>  
+  dplyr::arrange(fleet, year)
 
 
+#Now add across sources that have the same year
+out <- catch_rec %>%
+  dplyr::group_by(year, fleet) %>%
+  dplyr::summarise(
+    catch = sum(catch, na.rm = TRUE),
+    source = paste(unique(source), collapse = "_")
+  ) |>
+  dplyr::arrange(fleet, year) |>
+  data.frame()
 
 
+#Replace the 2004 estimates from MRFSS with an interpolated estimate from 2003 and 2005
+#The reason is that the MRFSS 2004 estimate is not complete. 
+#however, no 2003 or 2005 estimate, so not changing anything
+#out[which(out$year == 2004 & out$fleet == "CA_rec"), "catch"] <- out |>
+#  dplyr::filter(year %in% c(2003, 2005), fleet == "CA_rec") |>
+#  dplyr::summarize(interp = mean(catch)) |>
+#  dplyr::select(interp)
+#out[which(out$year == 2004 & out$fleet == "CA_rec"), "source"] <- "interpolate"
 
 
+##
+#Add discards
+##
+
+#TO DO: Add discards to estimates that dont have discards included. Just for HistOr and HistWA
 
 
-############################################################################
-#rec bio data
-
-#probably not going to use, because rec won't be a separate fleet, so don't need to estimate selectivity
-load(here::here("data/data_raw/RecFIN.REDBANDED.BDS.Recent_SD501.24.Nov.2026.RData")) 
-#SD501 (length) RECENT LENGTH
-bio_rec_recfin_length <- bio_recfin %>%
-  dplyr::rename(Year = "RECFIN_YEAR") %>%
-  dplyr::mutate(
-    AGENCY_WEIGHT_KG = dplyr::case_when(
-      grepl("^G", AGENCY_WEIGHT_UNITS) ~ AGENCY_WEIGHT / 1000,
-      TRUE ~ AGENCY_WEIGHT,
-    ),
-    sex = dplyr::case_when(
-      RECFIN_SEX_CODE %in% c(2, "F") ~ "F",
-      RECFIN_SEX_CODE %in% c(1, "M") ~ "M",
-      RECFIN_SEX_CODE %in% c(3, 8, "U") ~ "U"
-    )
-  ) 
-
-# Mean length to convert numbers to weight
-bio_rec_recfin_meanlength <- bio_rec_recfin_length %>%
-  dplyr::group_by(STATE_NAME, IS_RETAINED) %>%
-  dplyr::summarize(
-    mean_length = mean(RECFIN_LENGTH_MM, na.rm = TRUE),
-    n = dplyr::n(),
-    .groups = "keep"
-  )
-
-#currently no age data
-load(here::here("data/data_raw/RecFIN.REDBANDED.BDS.Recent_SD506.24.Nov.2026.RData")) 
-#SD506 (age) RECENT AGE
-bio_rec_recfin_age <- bio_recfin %>%
-  dplyr::rename(Year = "SAMPLE_YEAR") %>%
-  dplyr::mutate(
-    sex = dplyr::case_when(
-      RECFIN_SEX_CODE %in% c(2, "F") ~ "F",
-      RECFIN_SEX_CODE %in% c(1, "M") ~ "M",
-      RECFIN_SEX_CODE %in% c(3, 8, "U") ~ "U"
-    )
-  ) 
-
-#not going to use, because rec is not a separate fleet
-load(here::here("data/data_raw/RecFIN.REDBANDED.BDS.MRFSS_SD517.24.Nov.2026.RData")) 
-#SD517 MRFSS
-bio_rec_mrfss <- bio_recfin %>%
-  dplyr::rename(Year = "YEAR")
-################################################################
+##
+#Save the overall catch file as an .rda and .csv
+##
+data_recreational_catch <- out
+readr::write_csv(catch_rec, file = here::here("data/data_processed/rec_catch_all/catch_recreational_all.csv"))
