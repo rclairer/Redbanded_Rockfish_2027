@@ -38,7 +38,7 @@ bds_cleaned <- bds_cleaned %>%
   dplyr::filter(geargroup != "NET") %>%
   dplyr::filter(geargroup != "TLS") %>%
   dplyr::filter(geargroup != "TWS") %>%
-  mutate(fleet=replace_when(fleet, geargroup=="HKL" ~ "LINE"))%>% #NONTWL
+  mutate(fleet=replace_when(fleet, geargroup=="HKL" ~ "HKL"))%>% #NONTWL
   mutate(fleet=replace_when(fleet, geargroup=="POT" ~ "POT")) #NONTWL
 
 #add sex column
@@ -50,7 +50,7 @@ bds_cleaned <- bds_cleaned %>%
 #get_pacfin_expansion function from PacFIN
 
 load(here::here("data/data_processed/survey_length_weight/length_weight_parameters.rda"))#should this always be the parameters form the survey? or could it be ODFW parameters?
-load(here::here("data/data_processed/com_catch_recent/pacfin_catch_aggregated_breakupNONTWL.rda"))
+load(here::here("data/data_processed/com_catch_recent/pacfin_catch_aggregated_breakupNONTWL_state.rda"))
 
 formatted_pacfin_catch <- pacfin_catch |>
   pacfintools::formatCatch(
@@ -173,7 +173,7 @@ for (fleet in c("MID","NONTWL","TWL")) {
 length_sampling <- 
   bds_cleaned |>
     dplyr::mutate(source = "length") |>
-    dplyr::select(year, geargroup, fleet, lengthcm, area, source)
+    dplyr::select(year, geargroup, fleet, lengthcm, state, source)
 
 
 gg <- ggplot2::ggplot(
@@ -225,7 +225,37 @@ ggplot2::ggsave(
   height = 8
 )
 
+length_sampling_state_fleet <- length_sampling %>%
+  dplyr::mutate(state_fleet = paste0(state, "_", fleet))
 
+gg <- ggplot2::ggplot(
+  length_sampling_state_fleet,
+  ggplot2::aes(x = lengthcm, fill = state) #would add length-age source when we have age data
+) +
+  ggplot2::geom_density(alpha = 0.20) +
+#  ggplot2::scale_fill_discrete(
+#    labels = n_labels$label
+#  )+
+  ggplot2::facet_grid(. ~ fleet) +
+  ggplot2::theme_bw() +
+  #  ggplot2::theme(
+  #    legend.background = element_rect(fill = alpha("white", 0.1)),
+  #    text = ggplot2::element_text(size = 14),
+  #    strip.background = ggplot2::element_rect(colour = "black", fill = "white"),
+  #    legend.position = c(0.80, 0.85)
+  #  ) +
+  ggplot2::xlab("Length (cm)") +
+  ggplot2::ylab("Density")
+
+ggplot2::ggsave(
+  plot = gg,
+  filename = here::here(
+    "data","data_processed","com_comps",
+    "PacFIN_length_sampling_byfleet_bystate_breakupNONTWL.png"
+  ),
+  width = 10,
+  height = 8
+)
 ############################################################################
 
 com_length_comps_expanded_f <- read_csv(here::here("data/data_processed/com_comps/data-commercial-comps-lengths-catch-expanded_breakupNONTWL.csv")) |>

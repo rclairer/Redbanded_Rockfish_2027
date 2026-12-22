@@ -50,9 +50,9 @@ save(pacfin_catch, file = here::here("data/data_processed/com_catch_recent/pacfi
 
 
 #plots
-load("C:/Users/Claire.Rosemond/Documents/GitHub/Redbanded_Rockfish_2027/data/data_processed/com_catch_recent/pacfin_catch_aggregated_breakupNONTWL.rda")
+load("C:/Users/Claire.Rosemond/Documents/GitHub/Redbanded_Rockfish_2027/data/data_processed/com_catch_recent/pacfin_catch_aggregated_breakupNONTWL_state.rda")
 
-plot_com_recent_catch <- ggplot(pacfin_catch, aes( x = Year, y = landings_mt, fill = fleet)) + 
+plot_com_recent_catch <- ggplot(pacfin_catch, aes( x = year, y = landings_mt, fill = fleet)) + 
   geom_col() +
   labs(
     x = "Year",
@@ -66,6 +66,26 @@ ggplot2::ggsave(
   filename = here::here(
     "data","data_processed","com_catch_recent",
     "com_catch_recent_byyear_byfleet_breakupNONTWL.png"
+  ),
+  width = 10,
+  height = 8
+)
+
+
+plot_com_recent_catch_state <- ggplot(pacfin_catch, aes( x = year, y = landings_mt, fill = state)) + 
+  geom_col() +
+  labs(
+    x = "Year",
+    y = "Landings (mt)",
+    fill = "State",
+  )+
+  theme_bw()
+
+ggplot2::ggsave(
+  plot = plot_com_recent_catch_state,
+  filename = here::here(
+    "data","data_processed","com_catch_recent",
+    "com_catch_recent_byyear_bystate_breakupNONTWL.png"
   ),
   width = 10,
   height = 8
