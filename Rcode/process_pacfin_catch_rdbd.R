@@ -14,7 +14,7 @@ load(here::here("data/data_raw/pacfin/2026-08-14/PacFIN.RDBD.CompFT.14.Aug.2026.
 # Do I need to do this?
 # outside the EEZ, and assign gears to a fleet
 pacfin_catch <- catch.pacfin |>
-  dplyr::rename(Year = LANDING_YEAR) |>
+  dplyr::rename(year = LANDING_YEAR) |>
   dplyr::filter(
     # To do: The removal of WA data prior to 1995 needs to be reviewed
     #!(AGENCY_CODE == "W" & Year %in% 0:(catch_comm_WA_yearstartpacfin - 1)),
@@ -31,7 +31,7 @@ pacfin_catch <- catch.pacfin |>
   dplyr::mutate(
     fleet=case_when(PACFIN_GROUP_GEAR_CODE=="MID"~"MID",
                     PACFIN_GROUP_GEAR_CODE=="TWL"~'TWL',
-                    PACFIN_GROUP_GEAR_CODE=="HKL"~'LINE', #NONTWL
+                    PACFIN_GROUP_GEAR_CODE=="HKL"~'HKL', #NONTWL
                     PACFIN_GROUP_GEAR_CODE=="POT"~"POT" #NONTWL
   ))|>
 dplyr::mutate(
@@ -41,12 +41,12 @@ dplyr::mutate(
     .default = "WA"
  ) ) |>
   dplyr::summarize(
-    .by = c(Year, fleet),
+    .by = c(year, fleet, state),
     source = "pacfin",
     landings_mt = sum(ROUND_WEIGHT_MTONS)
   )
     
-save(pacfin_catch, file = here::here("data/data_processed/com_catch_recent/pacfin_catch_aggregated_breakupNONTWL.rda"))
+save(pacfin_catch, file = here::here("data/data_processed/com_catch_recent/pacfin_catch_aggregated_breakupNONTWL_state.rda"))
 
 
 #plots

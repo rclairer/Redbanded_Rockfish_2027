@@ -242,6 +242,71 @@ out <- catch_rec %>%
   dplyr::arrange(fleet, year) |>
   data.frame()
 
+catch_historical_state <- catch_rec |>
+  dplyr::filter(source == "histCA" | source == "histOR" | source == "histWA")
+
+plot_rec_catch_historical_state <- ggplot(catch_historical_state, aes(x = year, y = catch, fill = source)) + 
+  geom_col() +
+  labs(
+    x = "Year",
+    y = "Catch (mt)",
+    fill = "State",
+  )+
+  theme_bw()
+
+ggplot2::ggsave(
+  plot = plot_rec_catch_historical_state,
+  filename = here::here(
+    "data","data_processed","rec_catch_all",
+    "rec_catch_hist_byyear_bystate.png"
+  ),
+  width = 10,
+  height = 8
+)
+
+
+plot_rec_catch_all <- ggplot(catch_rec, aes(x = year, y = catch, fill = fleet)) + 
+  geom_col() +
+  labs(
+    x = "Year",
+    y = "Catch (mt)",
+    fill = "State",
+  )+
+  theme_bw()
+
+ggplot2::ggsave(
+  plot = plot_rec_catch_all,
+  filename = here::here(
+    "data","data_processed","rec_catch_all",
+    "rec_catch_all_byyear_bystate.png"
+  ),
+  width = 10,
+  height = 8
+)
+
+catch_source_state <- catch_rec |>
+  dplyr::group_by(source, fleet) |>
+  dplyr::mutate(source_state = paste0(source, "_", fleet)) 
+
+plot_rec_catch_source_state <- ggplot(catch_source_state, aes(x = year, y = catch, fill = source_state)) + 
+  geom_col() +
+  labs(
+    x = "Year",
+    y = "Catch (mt)",
+    fill = "Source and state",
+  )+
+  theme_bw()
+
+ggplot2::ggsave(
+  plot = plot_rec_catch_source_state,
+  filename = here::here(
+    "data","data_processed","rec_catch_all",
+    "rec_catch_all_byyear_bysource_bystate.png"
+  ),
+  width = 10,
+  height = 8
+)
+
 
 #Replace the 2004 estimates from MRFSS with an interpolated estimate from 2003 and 2005
 #The reason is that the MRFSS 2004 estimate is not complete. 
