@@ -1,5 +1,8 @@
 #remotes::install_github("pfmc-assessments/recfintools")
 library(recfintools)
+library(tidyverse)
+library(here)
+library(readr)
 
 load(here::here("data/data_raw/recfin/RecFIN.REDBANDED.Catch.Recent_CTE501.24.Nov.2026.RData")) 
 #CTE501 RECENT CATCH
@@ -35,12 +38,12 @@ catch_rec_2000_processed_state <- catch_rec_2000_cleaned |>
                 fleet = paste0(state,"_rec")) |>
   data.frame()
 
-plot_rec_recent_catch <- ggplot(catch_rec_2000_processed_state, aes(x = year, y = total_mt, fill = fleet)) + 
+plot_rec_recent_catch <- ggplot(catch_rec_2000_processed_state, aes(x = year, y = total_mt, fill = state)) + 
   geom_col() +
   labs(
     x = "Year",
     y = "Landings (mt)",
-    fill = "Fleet",
+    fill = "State",
   )+
   theme_bw()
 

@@ -49,6 +49,25 @@ ashop_catch <- rbind(ashop_catch_early, ashop_catch_late) |>
   dplyr::select(-catch_wt_kg, -catch_num) |>
   dplyr::mutate(source = "ashop", fleet = "MID")
 
+
+plot_ashop_catch <- ggplot(ashop_catch, aes(x = year, y = catch_mt)) +
+  geom_col() +
+  labs(
+    x = "Year",
+    y = "Catch (mt)"
+  )+
+  theme_bw()
+
+ggplot2::ggsave(
+  plot = plot_ashop_catch,
+  filename = here::here(
+    "data","data_processed","com_catch_ashop",
+    "com_catch_ashop_byyear.png"
+  ),
+  width = 10,
+  height = 8
+)
+
 plot_ashop_catch <- ggplot(ashop_catch, aes(x = year, y = catch_mt, fill = state)) +
   geom_col() +
   labs(
