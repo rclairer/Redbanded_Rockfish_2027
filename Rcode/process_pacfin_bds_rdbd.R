@@ -116,6 +116,7 @@ utils::write.csv(
   row.names = FALSE
 )
 
+save(length_trips_samples, file = here::here("data/data_processed/com_comps/data-commercial-bds-n-length_breakupNONTWL.rda"))
 
 #data plots
 
