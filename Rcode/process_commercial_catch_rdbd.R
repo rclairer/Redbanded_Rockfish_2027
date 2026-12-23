@@ -133,9 +133,14 @@ ggplot2::ggsave(
 )
 
 ###############################################################
-#PacFIN
+#ASHOP
+load(here::here("data/data_processed/com_catch_ashop/catch_commercial_ashop.rda"))
 
-load("C:/Users/Claire.Rosemond/Documents/GitHub/Redbanded_Rockfish_2027/data/data_processed/com_catch_recent/pacfin_catch_aggregated_breakupNONTWL_state.rda")
+ashop_landings_state <- ashop_catch |>
+  dplyr::rename(landings_mt = catch_mt)
+
+#PacFIN
+load(here::here("data/data_processed/com_catch_recent/pacfin_catch_aggregated_breakupNONTWL_state.rda"))
 
 pacfin_landings_state <- pacfin_catch
 ###############################################################################
@@ -150,6 +155,7 @@ data_landings_commercial <- dplyr::bind_rows(
   CA_historical_processed,
   OR_historical_processed,
   WA_historical_processed,
+  ashop_landings_state,
   pacfin_landings_state
 ) |>
   dplyr::summarize(
@@ -164,6 +170,7 @@ data_landings_commercial_by_state <- dplyr::bind_rows(
   CA_historical_processed,
   OR_historical_processed,
   WA_historical_processed,
+  ashop_landings_state,
   pacfin_landings_state
 ) |>
   dplyr::summarize(
@@ -177,8 +184,9 @@ data_landings_commercial_by_state <- dplyr::bind_rows(
 # Save the data
 ###############################################################################
 readr::write_csv(data_landings_commercial, file = here::here("data/data_processed/com_catch_all/landings_commercial.csv"))
+save(data_landings_commercial, file = here::here("data/data_processed/com_catch_all/landings_commercial.rda"))
 readr::write_csv(data_landings_commercial_by_state, file = here::here("data/data_processed/com_catch_all/landings_commercial_bystate.csv"))
-
+save(data_landings_commercial_by_state, file = here::here("data/data_processed/com_catch_all/landings_commercial_bystate.rda"))
 ###############################################################################
 # Make select figures for commercial landings
 ###############################################################################
@@ -233,7 +241,3 @@ ggplot2::ggsave(
   width = 6.5,
   height = 4
 )
-
-
-
-

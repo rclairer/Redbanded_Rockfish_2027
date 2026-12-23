@@ -94,6 +94,8 @@ utils::write.csv(
   ),
   row.names = FALSE
 )
+save(data_commercial_lengths_expanded, file = here::here("data/data_processed/com_comps/data-commercial-comps-lengths-catch-expanded_breakupNONTWL.rda"))
+
 
 length_trips_samples <- length_comps_long |>
   dplyr::ungroup() |>

@@ -50,7 +50,7 @@ save(pacfin_catch, file = here::here("data/data_processed/com_catch_recent/pacfi
 
 
 #plots
-load("C:/Users/Claire.Rosemond/Documents/GitHub/Redbanded_Rockfish_2027/data/data_processed/com_catch_recent/pacfin_catch_aggregated_breakupNONTWL_state.rda")
+load(here::here("data/data_processed/com_catch_recent/pacfin_catch_aggregated_breakupNONTWL_state.rda"))
 
 plot_com_recent_catch <- ggplot(pacfin_catch, aes( x = year, y = landings_mt, fill = fleet)) + 
   geom_col() +

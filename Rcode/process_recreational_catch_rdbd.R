@@ -81,18 +81,19 @@ catch_rec_1980_cleaned <- recfintools::clean_catch(data = catch_rec_1980, clean 
 
 #Summarize by year and state
 catch_rec_1980_processed_state <- catch_rec_1980_cleaned |> 
+  dplyr::filter(year < 2001) |>
   dplyr::group_by(year) |>
   dplyr::summarize("total_mt" = sum(WGT_AB1, na.rm = TRUE)/1000) |>
-  dplyr::mutate(source = "mrfss",
+  dplyr::mutate(source = "mrfss", state = "CA",
                 fleet = paste0("CA_rec")) |>
   data.frame()
 
-plot_rec_mrfss_catch <- ggplot(catch_rec_1980_processed_state, aes(x = year, y = total_mt, fill = fleet)) + 
+plot_rec_mrfss_catch <- ggplot(catch_rec_1980_processed_state, aes(x = year, y = total_mt, fill = state)) + 
   geom_col() +
   labs(
     x = "Year",
     y = "Landings (mt)",
-    fill = "Fleet",
+    fill = "State",
   )+
   theme_bw()
 
@@ -209,7 +210,7 @@ hist_ca_catch <- catch_rec_historical_CA_cleaned |>
 ##############################################################################
 #combine all datasets
 
-var_names <- c("year", "fleet", "catch", "source")
+var_names <- c("year", "fleet", "state", "catch", "source")
 
 catch_rec <- dplyr::bind_rows(
   hist_ca_catch |>
@@ -245,7 +246,7 @@ out <- catch_rec %>%
 catch_historical_state <- catch_rec |>
   dplyr::filter(source == "histCA" | source == "histOR" | source == "histWA")
 
-plot_rec_catch_historical_state <- ggplot(catch_historical_state, aes(x = year, y = catch, fill = source)) + 
+plot_rec_catch_historical_state <- ggplot(catch_historical_state, aes(x = year, y = catch, fill = state)) + 
   geom_col() +
   labs(
     x = "Year",
@@ -265,7 +266,7 @@ ggplot2::ggsave(
 )
 
 
-plot_rec_catch_all <- ggplot(catch_rec, aes(x = year, y = catch, fill = fleet)) + 
+plot_rec_catch_all <- ggplot(catch_rec, aes(x = year, y = catch, fill = state)) + 
   geom_col() +
   labs(
     x = "Year",
@@ -325,8 +326,9 @@ ggplot2::ggsave(
 #TO DO: Add discards to estimates that dont have discards included. Just for HistOr and HistWA
 
 
-##
+
 #Save the overall catch file as an .rda and .csv
-##
-data_recreational_catch <- out
 readr::write_csv(catch_rec, file = here::here("data/data_processed/rec_catch_all/catch_recreational_all.csv"))
+save(catch_rec, file = here::here("data/data_processed/rec_catch_all/catch_recreational_all.rda"))
+
+
